@@ -62,7 +62,16 @@ Use Work IQ (`ask_work_iq`) to fetch:
 
 ## Step 2 — Prioritize and Detect Conflicts
 
-Save the gathered meetings and work items as temporary JSON files, then run the prioritization script:
+**First, update the raw data files** so the dashboard has fresh data:
+1. Write `data/workiq.json` — meetings + emails matching `specs/001-bento-dashboard/contracts/workiq.json.md`
+2. Write `data/ado.json` — work items, PRs, pipelines matching `specs/001-bento-dashboard/contracts/ado.json.md`
+3. Write `data/github.json` — PRs, workflows, commits matching `specs/001-bento-dashboard/contracts/github.json.md`
+
+Each file MUST include a `fetchedAt` ISO timestamp.
+
+**Then run the prioritization script:**
+
+Save the gathered meetings and work items as temporary JSON files, then run:
 
 ```bash
 python3 .github/skills/planning-my-day/scripts/prioritize.py \
@@ -88,8 +97,12 @@ Clean up temp files after: `rm -f /tmp/plan-items.json /tmp/plan-meetings.json`
 Using the script output, build the plan:
 
 ### Today's Schedule
-- List all meetings in a table: Time | Meeting | Status (Busy/Tentative)
-- For each conflict zone from the script, recommend which to attend based on: attendee count, recurring standup vs office hours, relation to active P0 work items
+- List all meetings for today as a `schedule` array in the JSON output
+- Each entry MUST include: `startTime`, `endTime`, `title`, `status` ("busy" or "tentative"), `attendeeCount`, `isConflict` (boolean), `isRecommended` (boolean)
+- For each conflict zone from the script, set `isConflict: true` on overlapping meetings
+- For meetings you recommend attending (based on attendee count, relation to P0 work items, 1:1s, spec reviews), set `isRecommended: true` and include a `recommendationReason` explaining why
+- Only include meetings with `status: "busy"` (accepted) — exclude tentative
+- Optional: include `joinLink` if available
 
 ### Suggested Flow
 Create a time-blocked plan:
@@ -98,11 +111,22 @@ Create a time-blocked plan:
 - Note which meetings are optional (office hours) vs must-attend (standups, 1:1s, spec reviews)
 - Include natural deadlines if a meeting later relates to a work item (e.g., "get review-ready before the 19:00 spec review")
 
+### Agent Analysis
+Write an `agentAnalysis` paragraph (2–3 sentences) that:
+- Summarizes the day's shape (heavy/light meetings, deep work availability)
+- Gives a concrete suggestion on what to prioritize first and why
+- Mentions any time-sensitive items (overdue tasks, urgent emails, upcoming deadlines)
+This is displayed prominently on the Summary dashboard below the greeting.
+
 ### Email Action Items
 Extract actionable items: approval requests, review requests, meeting follow-ups, direct asks.
 
-### Rest of Week
-For each remaining workday: meeting count, meeting hours, due dates, one-line focus summary.
+### Full Week Overview
+Produce a `week` array (NOT `restOfWeek`) covering **Monday through Friday** of the current week:
+- For **past days** (before today): include `isPast: true`, meeting count and hours from Work IQ historical data
+- For **today**: include `isPast: false` with today's meeting data
+- For **future days**: include `isPast: false` with upcoming meeting data
+- Each entry: `date`, `dayOfWeek`, `meetingCount`, `meetingHours`, `focus` (one-line summary), `isPast` (boolean)
 
 ## Step 4 — Output and Verify
 
@@ -137,7 +161,19 @@ Display the full plan using this structure:
 
 ### JSON Output
 
-Write the plan to `data/hello.json` using the schema in `references/output-schema.json`.
+Write ONLY the AI analysis to `data/hello.json` using the schema in `references/output-schema.json`.
+
+**Key rules for `hello.json`:**
+- `schedule` contains all accepted meetings with explicit `isRecommended` and `isConflict` booleans — NO string matching needed
+- `priorityRanking` uses `workItemId` — the Summary page looks up details from `ado.json`
+- `suggestedFlow` uses `relatedWorkItemId` — same lookup
+- `conflicts` uses `meetingTitles` (short strings) since meeting IDs aren't stable
+- `emailActions` uses `subject` as the key — the Summary page can match to `workiq.json`
+- `greeting` is a personalized summary sentence for the hero banner
+- `agentAnalysis` is REQUIRED — a 2–3 sentence paragraph with concrete prioritization advice and reasoning
+- `week` is a full Mon–Fri array with `isPast` booleans — NOT just remaining days
+- Every entry has a `reason` explaining the AI's recommendation
+- Do NOT duplicate titles, states, URLs, or any data already in `workiq.json`, `ado.json`, or `github.json`
 
 ### Verify
 

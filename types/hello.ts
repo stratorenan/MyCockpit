@@ -1,57 +1,30 @@
 export interface HelloData {
   today: TodayPlan
-  restOfWeek: WeekDay[]
+  week: WeekDay[]
 }
 
 export interface TodayPlan {
   date: string
   dayOfWeek: string
-  schedule: ScheduleBlock[]
-  conflicts: Conflict[]
-  priorities: PriorityItem[]
-  emailActions: EmailAction[]
+  greeting: string
+  agentAnalysis: string
+  schedule: ScheduleEntry[]
   suggestedFlow: FlowBlock[]
-  flowRecommendationReason?: string
-  topPriorityReason?: string
+  conflicts: Conflict[]
+  priorityRanking: PriorityRanking[]
+  emailActions: EmailAction[]
 }
 
-export interface ScheduleBlock {
+export interface ScheduleEntry {
   startTime: string
   endTime: string
   title: string
-  type: "meeting" | "deep-work" | "admin" | "break"
-  status?: string
+  status: "busy" | "tentative"
   attendeeCount?: number
   joinLink?: string
-  isConflict?: boolean
-  suggestedFocus?: string
+  isConflict: boolean
+  isRecommended: boolean
   recommendationReason?: string
-}
-
-export interface Conflict {
-  startTime: string
-  endTime: string
-  meetings: string[]
-  recommendation: string
-}
-
-export interface PriorityItem {
-  id: number
-  title: string
-  state: string
-  type: string
-  priority: "P0" | "P1" | "P2" | "P3"
-  priorityLabel: string
-  dueDate: string | null
-  webUrl: string
-  recommendationReason?: string
-}
-
-export interface EmailAction {
-  sender: string
-  subject: string
-  action: string
-  urgency: "high" | "medium" | "low"
 }
 
 export interface FlowBlock {
@@ -59,7 +32,28 @@ export interface FlowBlock {
   endTime: string
   activity: string
   type: "deep-work" | "admin" | "meeting" | "break"
-  relatedWorkItem?: number
+  reason: string
+  relatedWorkItemId?: number
+}
+
+export interface Conflict {
+  startTime: string
+  endTime: string
+  meetingTitles: string[]
+  recommendation: string
+  reason: string
+}
+
+export interface PriorityRanking {
+  workItemId: number
+  priority: "P0" | "P1" | "P2" | "P3"
+  reason: string
+}
+
+export interface EmailAction {
+  subject: string
+  action: string
+  urgency: "high" | "medium" | "low"
 }
 
 export interface WeekDay {
@@ -67,6 +61,6 @@ export interface WeekDay {
   dayOfWeek: string
   meetingCount: number
   meetingHours: number
-  dueDates: string[]
   focus: string
+  isPast?: boolean
 }

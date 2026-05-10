@@ -4,51 +4,28 @@
     "today": {
       "date": "2026-05-10",
       "dayOfWeek": "Saturday",
+      "greeting": "You have zero meetings today — a rare full day of deep work. Focus on clearing your 3 In Progress items before Tuesday's GS Design Sync.",
+      "agentAnalysis": "Your day is light on meetings, giving you roughly 5 hours of uninterrupted deep work. I recommend tackling the overdue P0 design spec first since it blocks the team's spec review tomorrow. Save the P1 review tasks for the afternoon when energy naturally dips.",
       "schedule": [
         {
-          "startTime": "10:00",
-          "endTime": "11:00",
-          "title": "Meeting name",
-          "type": "meeting",
+          "startTime": "16:05",
+          "endTime": "16:30",
+          "title": "Sprint check-in",
           "status": "busy",
-          "attendeeCount": 8,
-          "joinLink": "https://...",
-          "isConflict": false
+          "attendeeCount": 10,
+          "isConflict": true,
+          "isRecommended": false
         },
         {
-          "startTime": "11:00",
-          "endTime": "16:00",
-          "title": "Deep work block",
-          "type": "deep-work",
-          "suggestedFocus": "Task title here"
-        }
-      ],
-      "conflicts": [
-        {
-          "startTime": "17:00",
-          "endTime": "18:00",
-          "meetings": ["Meeting A", "Meeting B"],
-          "recommendation": "Attend Meeting A — directly related to active work"
-        }
-      ],
-      "priorities": [
-        {
-          "id": 3590508,
-          "title": "UX: Spec Review Action Items",
-          "state": "In Progress",
-          "type": "Task",
-          "priority": "P0",
-          "priorityLabel": "In Progress — active work",
-          "dueDate": null,
-          "webUrl": "https://dev.azure.com/..."
-        }
-      ],
-      "emailActions": [
-        {
-          "sender": "Bryan S. Wade",
-          "subject": "Action Required — Patent",
-          "action": "Review and respond to patent case",
-          "urgency": "high"
+          "startTime": "16:35",
+          "endTime": "17:00",
+          "title": "GS Design Sync",
+          "status": "busy",
+          "attendeeCount": 3,
+          "joinLink": "https://teams.microsoft.com/...",
+          "isConflict": false,
+          "isRecommended": true,
+          "recommendationReason": "Directly related to your P0 landscape view design — bring progress"
         }
       ],
       "suggestedFlow": [
@@ -56,26 +33,46 @@
           "startTime": "09:00",
           "endTime": "09:30",
           "activity": "Email triage",
-          "type": "admin"
+          "type": "admin",
+          "reason": "Clear the MAS compliance email before it slips"
         },
         {
           "startTime": "09:30",
-          "endTime": "12:00",
-          "activity": "Deep work: UX Spec Review Action Items",
+          "endTime": "12:30",
+          "activity": "Phase Rollout UX Redesign",
           "type": "deep-work",
-          "relatedWorkItem": 3590508
+          "relatedWorkItemId": 3590508,
+          "reason": "Highest priority — In Progress, present at Tuesday's GS Design Sync"
+        }
+      ],
+      "conflicts": [
+        {
+          "startTime": "17:00",
+          "endTime": "18:00",
+          "meetingTitles": ["Meeting A", "Meeting B"],
+          "recommendation": "Attend Meeting A",
+          "reason": "Directly related to your active sprint work"
+        }
+      ],
+      "priorityRanking": [
+        { "workItemId": 3590508, "priority": "P0", "reason": "In Progress — present at Tuesday's GS Design Sync" },
+        { "workItemId": 3582134, "priority": "P0", "reason": "In Progress — feedback changes needed before share" },
+        { "workItemId": 3590923, "priority": "P1", "reason": "In Review — check for feedback" }
+      ],
+      "emailActions": [
+        {
+          "subject": "Accessibility action for Global Secure Access Client",
+          "action": "Review MAS compliance status — you're listed as Designer",
+          "urgency": "medium"
         }
       ]
     },
-    "restOfWeek": [
-      {
-        "date": "2026-05-12",
-        "dayOfWeek": "Monday",
-        "meetingCount": 9,
-        "meetingHours": 6.5,
-        "dueDates": [],
-        "focus": "Heavy meeting day — use gaps for email catch-up"
-      }
+    "week": [
+      { "date": "2026-05-05", "dayOfWeek": "Monday", "meetingCount": 5, "meetingHours": 3.5, "focus": "Sprint planning day", "isPast": true },
+      { "date": "2026-05-06", "dayOfWeek": "Tuesday", "meetingCount": 3, "meetingHours": 2.0, "focus": "Design reviews", "isPast": true },
+      { "date": "2026-05-07", "dayOfWeek": "Wednesday", "meetingCount": 0, "meetingHours": 0, "focus": "Today", "isPast": false },
+      { "date": "2026-05-08", "dayOfWeek": "Thursday", "meetingCount": 9, "meetingHours": 6, "focus": "GS Design Sync + Shiproom + Entra AI UX Review", "isPast": false },
+      { "date": "2026-05-09", "dayOfWeek": "Friday", "meetingCount": 1, "meetingHours": 1, "focus": "Light day — full deep work for FRE design", "isPast": false }
     ]
   }
 }

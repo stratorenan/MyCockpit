@@ -101,24 +101,25 @@ def prioritize_items(items, today_str=None):
         state = (item.get("state") or "").lower()
         due = item.get("dueDate")
         due_date = datetime.strptime(due[:10], "%Y-%m-%d").date() if due else None
+        item_id = item.get("id")
 
         if due_date and due_date <= today:
-            priority, label = "P0", "Due today or overdue"
+            priority, reason = "P0", "Due today or overdue"
         elif state in ("in progress", "active"):
-            priority, label = "P0", "In Progress — active work"
+            priority, reason = "P0", "In Progress — active work"
         elif state in ("in review",):
-            priority, label = "P1", "In Review — needs follow-up"
+            priority, reason = "P1", "In Review — needs follow-up"
         elif due_date and due_date <= today + __import__("datetime").timedelta(days=(4 - today.weekday()) if today.weekday() <= 4 else 7):
-            priority, label = "P1", "Due this week"
+            priority, reason = "P1", "Due this week"
         elif state in ("new", "to do"):
-            priority, label = "P2", "New/To Do — current sprint"
+            priority, reason = "P2", "New/To Do — current sprint"
         else:
-            priority, label = "P3", "Backlog"
+            priority, reason = "P3", "Backlog"
 
         ranked.append({
-            **item,
+            "workItemId": item_id,
             "priority": priority,
-            "priorityLabel": label,
+            "reason": reason,
         })
 
     order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
@@ -146,7 +147,7 @@ def main():
     result = {
         "conflicts": conflicts,
         "deepWorkBlocks": deep_work,
-        "priorities": priorities,
+        "priorityRanking": priorities,
         "summary": {
             "totalItems": len(items),
             "p0Count": sum(1 for p in priorities if p["priority"] == "P0"),
