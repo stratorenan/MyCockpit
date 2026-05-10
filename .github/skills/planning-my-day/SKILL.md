@@ -47,7 +47,13 @@ Use Work IQ (`ask_work_iq`) to fetch:
 - **Today's meetings**: "What are all my meetings today? Include title, start time, end time, number of attendees, and Teams join link."
 - **This week's meetings**: "What are all my meetings for the rest of this week (Monday through Friday)? Include title, start time, end time, and number of attendees."
 
-All times MUST be displayed in **Europe/Dublin** timezone.
+All times MUST be in **Europe/Dublin** timezone (IST = UTC+1 during summer, GMT = UTC+0 during winter).
+
+**CRITICAL — Timezone verification**: Before writing any JSON file, run:
+```bash
+TZ='Europe/Dublin' date '+%Z %:z'
+```
+This tells you the current offset (e.g., `IST +01:00` or `GMT +00:00`). When Work IQ returns meeting times, verify they match the user's Outlook calendar. If Work IQ returns times in UTC, you MUST add the offset. A meeting showing as 17:00 in Outlook MUST appear as 17:00 in the JSON — never as 16:00.
 
 ### 1b. ADO Work Items
 
@@ -109,7 +115,7 @@ Using the script output, build the plan:
 ### Suggested Flow
 Create a time-blocked plan:
 - Map P0 work items to the longest deep work blocks
-- Allocate 30 min for email triage
+- Allocate 1 hour for email triage
 - Note which meetings are optional (office hours) vs must-attend (standups, 1:1s, spec reviews)
 - Include natural deadlines if a meeting later relates to a work item (e.g., "get review-ready before the 19:00 spec review")
 
@@ -295,7 +301,7 @@ No meetings today! 🎉
 
 ## Important Rules
 
-- Always display times in **Europe/Dublin** timezone
+- Always display times in **Europe/Dublin** timezone — verify with `TZ='Europe/Dublin' date '+%Z %:z'` before writing JSON. Meeting times MUST match what Outlook shows. If Work IQ returns UTC times, add the Dublin offset.
 - Do NOT ask for confirmation between steps — gather all data and produce the full plan in one go
 - Be opinionated about priorities — tell me what to focus on and why, don't just list things
 - If it's a weekend, plan for Monday

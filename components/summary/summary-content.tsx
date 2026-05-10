@@ -111,7 +111,7 @@ function resolveWorkItem(id: number, workItems: WorkItem[]): WorkItem | undefine
 function AgentText({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span className={`inline-flex items-start gap-1.5 ${className ?? ""}`}>
-      <Sparkle size={12} weight="fill" className="mt-0.5 shrink-0 text-primary" />
+      <Sparkle size={12} weight="fill" className="mt-0.5 shrink-0 text-chart-1" />
       <span>{children}</span>
     </span>
   )
@@ -215,8 +215,8 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
       <section className="mb-8">
         <div className="rounded-lg border bg-card/60 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
-              <Sparkle size={20} weight="fill" className="text-primary" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-chart-1/10">
+              <Sparkle size={20} weight="fill" className="text-chart-1" />
             </div>
             <div className="min-w-0">
               <p className="text-base font-medium">
