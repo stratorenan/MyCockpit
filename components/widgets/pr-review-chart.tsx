@@ -21,6 +21,7 @@ import type { DataResult } from "@/types/dashboard"
 import type { GitHubData } from "@/types/github"
 
 import { getReviewDistribution } from "./dashboard-utils"
+import { EmptyPullRequests } from "./empty-states"
 
 interface PrReviewChartProps {
   ado: DataResult<AdoData>
@@ -66,7 +67,7 @@ export function PrReviewChart({ ado, github }: PrReviewChartProps) {
           </div>
         ) : total === 0 ? (
           <div className="flex h-[240px] items-center justify-center rounded-none border border-dashed border-border/70 text-sm text-muted-foreground">
-            No open pull requests in the current snapshot.
+            <EmptyPullRequests />
           </div>
         ) : (
           <>

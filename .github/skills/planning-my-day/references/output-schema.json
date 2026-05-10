@@ -1,11 +1,14 @@
 {
   "fetchedAt": "<current ISO timestamp>",
   "data": {
+    "userName": "Renan",
+    "adoBaseUrl": "https://dev.azure.com/IdentityDivision/Engineering",
     "today": {
       "date": "2026-05-10",
       "dayOfWeek": "Saturday",
-      "greeting": "You have zero meetings today — a rare full day of deep work. Focus on clearing your 3 In Progress items before Tuesday's GS Design Sync.",
-      "agentAnalysis": "Your day is light on meetings, giving you roughly 5 hours of uninterrupted deep work. I recommend tackling the overdue P0 design spec first since it blocks the team's spec review tomorrow. Save the P1 review tasks for the afternoon when energy naturally dips.",
+      "greeting": "Hello Renan! I've analyzed your agenda and this is what I suggest you do.",
+      "agentAnalysis": "You have **0 meetings**, **3 priority items**, and **1 email action** today. You have **7.8h of deep work** available — a rare full day to push your P0 items forward!",
+      "flowRecommendationReason": "5h deep work protects your focus for the overdue P0 items. Meetings are clustered in the afternoon to preserve morning flow.",
       "schedule": [
         {
           "startTime": "16:05",
@@ -14,6 +17,7 @@
           "status": "busy",
           "attendeeCount": 10,
           "isConflict": true,
+          "conflictReason": "Overlaps with GS Design Sync — both start within 30 min of each other",
           "isRecommended": false
         },
         {
@@ -63,16 +67,17 @@
         {
           "subject": "Accessibility action for Global Secure Access Client",
           "action": "Review MAS compliance status — you're listed as Designer",
-          "urgency": "medium"
+          "urgency": "medium",
+          "reason": "MAS compliance has a hard deadline this sprint — flagged as medium because it's not due today but needs attention this week"
         }
       ]
     },
     "week": [
-      { "date": "2026-05-05", "dayOfWeek": "Monday", "meetingCount": 5, "meetingHours": 3.5, "focus": "Sprint planning day", "isPast": true },
-      { "date": "2026-05-06", "dayOfWeek": "Tuesday", "meetingCount": 3, "meetingHours": 2.0, "focus": "Design reviews", "isPast": true },
-      { "date": "2026-05-07", "dayOfWeek": "Wednesday", "meetingCount": 0, "meetingHours": 0, "focus": "Today", "isPast": false },
-      { "date": "2026-05-08", "dayOfWeek": "Thursday", "meetingCount": 9, "meetingHours": 6, "focus": "GS Design Sync + Shiproom + Entra AI UX Review", "isPast": false },
-      { "date": "2026-05-09", "dayOfWeek": "Friday", "meetingCount": 1, "meetingHours": 1, "focus": "Light day — full deep work for FRE design", "isPast": false }
+      { "date": "2026-05-05", "dayOfWeek": "Monday", "meetingCount": 5, "meetingHours": 3.5, "focus": "Sprint planning day", "reason": "Sprint planning and backlog grooming take priority on Mondays", "isPast": true },
+      { "date": "2026-05-06", "dayOfWeek": "Tuesday", "meetingCount": 3, "meetingHours": 2.0, "focus": "Design reviews", "reason": "GS Design Sync and landscape review were the key sessions", "isPast": true },
+      { "date": "2026-05-07", "dayOfWeek": "Wednesday", "meetingCount": 0, "meetingHours": 0, "focus": "Today", "reason": "No meetings — best day to push overdue P0 items forward", "isPast": false },
+      { "date": "2026-05-08", "dayOfWeek": "Thursday", "meetingCount": 9, "meetingHours": 6, "focus": "GS Design Sync + Shiproom + Entra AI UX Review", "reason": "Heavy meeting load — consider declining optional sessions to preserve focus", "isPast": false },
+      { "date": "2026-05-09", "dayOfWeek": "Friday", "meetingCount": 1, "meetingHours": 1, "focus": "Light day — full deep work for FRE design", "reason": "Only 1 meeting — ideal for wrapping up sprint deliverables", "isPast": false }
     ]
   }
 }

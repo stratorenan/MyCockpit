@@ -52,8 +52,9 @@ All times MUST be displayed in **Europe/Dublin** timezone.
 ### 1b. ADO Work Items
 
 Use the ADO MCP tools:
-- `wit_my_work_items` with project `Engineering` to get all work items assigned to me
-- For the top 15 work items, use `wit_get_work_items_batch_by_ids` to get full details including: title, state, type, iteration path, due date, and any remaining work/effort fields
+- `wit_my_work_items` with project `Engineering` to get ALL work items assigned to me
+- Fetch full details for EVERY work item returned using `wit_get_work_items_batch_by_ids` (batch in groups of 50 if needed). Include: title, state, type, iteration path, due date, and any remaining work/effort fields
+- **IMPORTANT**: Every work item you reference in `hello.json` (priorityRanking, suggestedFlow) MUST exist in `ado.json`. If a work item ID appears in the analysis, it MUST be in the raw data file. Fetch ALL items, not just the top N.
 
 ### 1c. Emails
 
@@ -100,6 +101,7 @@ Using the script output, build the plan:
 - List all meetings for today as a `schedule` array in the JSON output
 - Each entry MUST include: `startTime`, `endTime`, `title`, `status` ("busy" or "tentative"), `attendeeCount`, `isConflict` (boolean), `isRecommended` (boolean)
 - For each conflict zone from the script, set `isConflict: true` on overlapping meetings
+- For meetings with `isConflict: true`, include a `conflictReason` explaining the overlap (e.g., "Overlaps with Sprint check-in — both start within 30 min")
 - For meetings you recommend attending (based on attendee count, relation to P0 work items, 1:1s, spec reviews), set `isRecommended: true` and include a `recommendationReason` explaining why
 - Only include meetings with `status: "busy"` (accepted) — exclude tentative
 - Optional: include `joinLink` if available
@@ -120,13 +122,14 @@ This is displayed prominently on the Summary dashboard below the greeting.
 
 ### Email Action Items
 Extract actionable items: approval requests, review requests, meeting follow-ups, direct asks.
+Each email action MUST include a `reason` explaining why the agent flagged it at that urgency level (e.g., "Has a hard deadline this sprint" or "Direct ask from your manager").
 
 ### Full Week Overview
 Produce a `week` array (NOT `restOfWeek`) covering **Monday through Friday** of the current week:
 - For **past days** (before today): include `isPast: true`, meeting count and hours from Work IQ historical data
 - For **today**: include `isPast: false` with today's meeting data
 - For **future days**: include `isPast: false` with upcoming meeting data
-- Each entry: `date`, `dayOfWeek`, `meetingCount`, `meetingHours`, `focus` (one-line summary), `isPast` (boolean)
+- Each entry: `date`, `dayOfWeek`, `meetingCount`, `meetingHours`, `focus` (one-line summary), `reason` (why the agent suggests this focus), `isPast` (boolean)
 
 ## Step 4 — Output and Verify
 
@@ -164,26 +167,31 @@ Display the full plan using this structure:
 Write ONLY the AI analysis to `data/hello.json` using the schema in `references/output-schema.json`.
 
 **Key rules for `hello.json`:**
+- `userName` is REQUIRED — the user's first name (e.g., "Renan"). Derive from the ADO identity or Work IQ profile.
+- `adoBaseUrl` is REQUIRED — the base URL for the user's ADO project (e.g., "https://dev.azure.com/IdentityDivision/Engineering"). Derive from the ADO work item URLs.
 - `schedule` contains all accepted meetings with explicit `isRecommended` and `isConflict` booleans — NO string matching needed
 - `priorityRanking` uses `workItemId` — the Summary page looks up details from `ado.json`
 - `suggestedFlow` uses `relatedWorkItemId` — same lookup
 - `conflicts` uses `meetingTitles` (short strings) since meeting IDs aren't stable
 - `emailActions` uses `subject` as the key — the Summary page can match to `workiq.json`
-- `greeting` is a personalized summary sentence for the hero banner
-- `agentAnalysis` is REQUIRED — a 2–3 sentence paragraph with concrete prioritization advice and reasoning
+- `greeting` is REQUIRED — a short, warm personalized headline that greets the user by name and tells them the agent has analyzed their day. Example: "Hello Renan! I've analyzed your agenda and this is what I suggest you do." Keep it to one sentence.
+- `agentAnalysis` is REQUIRED — a 1–2 sentence summary of the day with key numbers bolded in the text. Include meeting count, priority items, email actions, and deep work hours. Example: "You have **7 meetings**, **5 priority items**, and **2 email actions** today. You have **5.0h of deep work** available — make the most of it!"
+- `flowRecommendationReason` is REQUIRED — a 1–2 sentence explanation of why the suggested time allocation was chosen (e.g., "5h deep work protects focus for overdue P0 items")
 - `week` is a full Mon–Fri array with `isPast` booleans — NOT just remaining days
 - Every entry has a `reason` explaining the AI's recommendation
 - Do NOT duplicate titles, states, URLs, or any data already in `workiq.json`, `ado.json`, or `github.json`
+- Do NOT hardcode any org, project, or user-specific values in the UI — ALL such data must come from this JSON
 
 ### Verify
 
 ```bash
-python3 .github/skills/planning-my-day/scripts/validate_output.py data/hello.json
+python3 .github/skills/planning-my-day/scripts/validate_output.py data/hello.json data/ado.json
 ```
 
 **Post-output checklist:**
 - [ ] Terminal plan displayed with all sections
-- [ ] `data/hello.json` written
+- [ ] All 4 data files written (`workiq.json`, `ado.json`, `github.json`, `hello.json`)
+- [ ] Every `workItemId` in `hello.json` exists in `ado.json` (validation script checks this)
 - [ ] Validation script passes (exit code 0)
 - [ ] Temp files cleaned up
 

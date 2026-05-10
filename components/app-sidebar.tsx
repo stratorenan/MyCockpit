@@ -17,6 +17,11 @@ import {
 } from "@/components/ui/sidebar"
 import { ThemeSelector } from "@/components/theme-selector"
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import {
   House,
   CalendarDots,
   GitPullRequest,
@@ -96,22 +101,67 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="ADO: IdentityDivision">
-                  <div className="size-2 rounded-full bg-chart-2" />
-                  <span className="text-xs">IdentityDivision</span>
-                </SidebarMenuButton>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <SidebarMenuButton tooltip="ADO: IdentityDivision">
+                      <div className="size-2 rounded-full bg-chart-2" />
+                      <span className="text-xs">IdentityDivision</span>
+                    </SidebarMenuButton>
+                  </PopoverTrigger>
+                  <PopoverContent side="right" className="w-72 text-sm">
+                    <div className="space-y-2">
+                      <p className="font-semibold">Azure DevOps — IdentityDivision</p>
+                      <p className="text-xs text-muted-foreground">
+                        Feeds <code className="rounded bg-muted px-1 font-mono text-[10px]">data/ado.json</code> with your assigned work items, pull requests, and pipeline runs from the Engineering project.
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Data is fetched via the <strong>ADO MCP</strong> tools when you run the <code className="rounded bg-muted px-1 font-mono text-[10px]">plan-my-day</code> skill.
+                      </p>
+                    </div>
+                  </PopoverContent>
+                </Popover>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Work IQ: M365">
-                  <div className="size-2 rounded-full bg-chart-1" />
-                  <span className="text-xs">Work IQ</span>
-                </SidebarMenuButton>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <SidebarMenuButton tooltip="Work IQ: M365">
+                      <div className="size-2 rounded-full bg-chart-1" />
+                      <span className="text-xs">Work IQ</span>
+                    </SidebarMenuButton>
+                  </PopoverTrigger>
+                  <PopoverContent side="right" className="w-72 text-sm">
+                    <div className="space-y-2">
+                      <p className="font-semibold">Work IQ — Microsoft 365</p>
+                      <p className="text-xs text-muted-foreground">
+                        Feeds <code className="rounded bg-muted px-1 font-mono text-[10px]">data/workiq.json</code> with your calendar meetings and inbox emails from Outlook.
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Data is fetched via the <strong>Work IQ MCP</strong> (M365 Copilot) when you run the <code className="rounded bg-muted px-1 font-mono text-[10px]">plan-my-day</code> skill.
+                      </p>
+                    </div>
+                  </PopoverContent>
+                </Popover>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="GitHub">
-                  <div className="size-2 rounded-full bg-chart-4" />
-                  <span className="text-xs">GitHub</span>
-                </SidebarMenuButton>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <SidebarMenuButton tooltip="GitHub">
+                      <div className="size-2 rounded-full bg-chart-4" />
+                      <span className="text-xs">GitHub</span>
+                    </SidebarMenuButton>
+                  </PopoverTrigger>
+                  <PopoverContent side="right" className="w-72 text-sm">
+                    <div className="space-y-2">
+                      <p className="font-semibold">GitHub — EMU Account</p>
+                      <p className="text-xs text-muted-foreground">
+                        Feeds <code className="rounded bg-muted px-1 font-mono text-[10px]">data/github.json</code> with your open pull requests, failing workflow runs, and recent commits.
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Data is fetched via the <strong>GitHub MCP</strong> when you run the <code className="rounded bg-muted px-1 font-mono text-[10px]">plan-my-day</code> skill.
+                      </p>
+                    </div>
+                  </PopoverContent>
+                </Popover>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>

@@ -21,6 +21,7 @@ import type { DataResult } from "@/types/dashboard"
 import type { Meeting, WorkIQData } from "@/types/workiq"
 
 import { formatTime, formatRelativeTime, getUpcomingMeetings } from "./dashboard-utils"
+import { EmptyMeetings } from "./empty-states"
 
 interface MeetingChartProps {
   workiq: DataResult<WorkIQData>
@@ -104,7 +105,7 @@ export function MeetingChart({ workiq }: MeetingChartProps) {
       <CardContent>
         {upcoming.length === 0 ? (
           <div className="flex h-[220px] items-center justify-center rounded-none border border-dashed border-border/70 text-sm text-muted-foreground">
-            No upcoming meetings scheduled.
+            <EmptyMeetings />
           </div>
         ) : (
           <ul className="space-y-0">

@@ -11,6 +11,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart"
 import { Pie, PieChart, Cell } from "recharts"
+import { EmptyPullRequests, EmptyCommits } from "./empty-states"
 import type { DataResult } from "@/types/dashboard"
 import type { GitHubData } from "@/types/github"
 
@@ -146,7 +147,7 @@ export function GitHubActivity({ result }: GitHubActivityProps) {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">No open PRs</p>
+            <EmptyPullRequests />
           )}
         </CardContent>
       </Card>
@@ -179,7 +180,7 @@ export function GitHubActivity({ result }: GitHubActivityProps) {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-muted-foreground">No recent commits</p>
+            <EmptyCommits />
           )}
           {failingRuns.length > 0 && (
             <>

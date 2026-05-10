@@ -1,10 +1,12 @@
 "use client"
 
+import * as React from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CalendarDots, Sparkle } from "@phosphor-icons/react"
+import { EmptyMeetings, EmptyWorkItems } from "@/components/widgets/empty-states"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import {
   ChartContainer,
@@ -49,6 +51,24 @@ function RecommendedBadge({ reason }: { reason?: string }) {
       <TooltipTrigger asChild>{badge}</TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-[280px] text-xs">
         <p>{reason}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+function AgentReasonTooltip({ reason, children }: { reason?: string; children: React.ReactNode }) {
+  if (!reason) return <>{children}</>
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="cursor-default">{children}</span>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" className="max-w-[300px] text-xs">
+        <div className="flex items-start gap-2">
+          <Sparkle className="mt-0.5 size-3 shrink-0 text-muted-foreground" weight="fill" />
+          <p>{reason}</p>
+        </div>
       </TooltipContent>
     </Tooltip>
   )
@@ -114,7 +134,11 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
     )
   }
 
-  const { today, week } = hello.data
+  const { today } = hello.data
+  const userName = (hello.data as any).userName ?? "there"
+  const adoBaseUrl: string = (hello.data as any).adoBaseUrl ?? ""
+  // Support both new `week` and legacy `restOfWeek` field name
+  const week: WeekDay[] = (hello.data as any).week ?? (hello.data as any).restOfWeek ?? []
   const workItems = ado.status === "ok" ? ado.data.workItems : []
 
   // Flow time allocation
@@ -134,45 +158,20 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   const totalMeetings = flowTypeMap.get("meeting") ?? 0
   const totalHours = Array.from(flowTypeMap.values()).reduce((a, b) => a + b, 0) / 60
 
-  // Week data — full Mon–Fri with past days greyed out
-  const todayDate = today.date
-  const dayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-  const todayDayIndex = dayOrder.indexOf(today.dayOfWeek)
+  // Safely access schedule (may not exist in legacy data)
+  const schedule = today.schedule ?? []
 
-  const fullWeek: Array<{ date: string; dayOfWeek: string; meetingCount: number; meetingHours: number; focus: string; dueDates: string[]; isPast: boolean; isToday: boolean }> = []
-
-  for (let i = 0; i < todayDayIndex; i++) {
-    const pastDate = new Date(todayDate)
-    pastDate.setDate(pastDate.getDate() - (todayDayIndex - i))
-    fullWeek.push({
-      date: pastDate.toISOString().split("T")[0],
-      dayOfWeek: dayOrder[i],
-      meetingCount: 0, meetingHours: 0, focus: "", dueDates: [],
-      isPast: true, isToday: false,
-    })
-  }
-
-  const todayMeetingBlocks = today.suggestedFlow.filter((s) => s.type === "meeting")
-  const todayMeetingHrs = +(todayMeetingBlocks.reduce((sum, m) => sum + getMinutes(m.startTime, m.endTime), 0) / 60).toFixed(1)
-  fullWeek.push({
-    date: todayDate, dayOfWeek: today.dayOfWeek,
-    meetingCount: todayMeetingBlocks.length, meetingHours: todayMeetingHrs,
-    focus: "Today", dueDates: [],
-    isPast: false, isToday: true,
-  })
-
-  for (const d of restOfWeek) {
-    fullWeek.push({ ...d, dueDates: [], isPast: false, isToday: false })
-  }
+  // Week data — directly from skill output (full Mon–Fri)
+  const fullWeek = week
 
   const weekData = fullWeek.map((d) => ({
     day: d.dayOfWeek.slice(0, 3),
     meetingHours: d.meetingHours,
     meetingCount: d.meetingCount,
-    isPast: d.isPast,
-    isToday: d.isToday,
+    isPast: !!d.isPast,
+    isToday: d.date === today.date,
     fill: d.isPast ? "var(--muted-foreground)"
-      : d.isToday ? "var(--chart-1)"
+      : d.date === today.date ? "var(--chart-1)"
       : d.meetingHours === 0 ? "var(--chart-2)"
       : d.meetingHours > 3 ? "var(--chart-5)" : "var(--chart-3)",
   }))
@@ -205,15 +204,12 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl">
               ✨
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <h2 className="text-xl font-semibold tracking-tight">
-                Hello Renan! I&apos;ve analyzed your agenda and this is what I suggest you do.
-              </h2>
-              <p className="text-sm text-muted-foreground">
                 {today.greeting}
-              </p>
+              </h2>
               {today.agentAnalysis && (
-                <p className="text-sm leading-relaxed text-foreground/80">
+                <p className="text-sm text-muted-foreground">
                   {today.agentAnalysis}
                 </p>
               )}
@@ -232,69 +228,50 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               <CardDescription>Your accepted meetings today</CardDescription>
             </div>
             <Badge variant="outline" className="font-mono text-[10px]">
-              {today.suggestedFlow.filter((b) => b.type === "meeting").length} meetings
+              {schedule.length} meetings
             </Badge>
           </CardHeader>
           <CardContent>
-            {(() => {
-              const meetings = today.suggestedFlow.filter((b) => b.type === "meeting").slice(0, 5)
-              const recommendedTitles = new Set<string>()
-              for (const conflict of today.conflicts) {
-                const rec = conflict.recommendation.toLowerCase()
-                for (const mtg of meetings) {
-                  if (rec.includes("attend") && rec.toLowerCase().includes(mtg.activity.toLowerCase().slice(0, 15))) {
-                    recommendedTitles.add(mtg.activity)
-                  }
-                }
-              }
-
-              if (meetings.length === 0) {
-                return <p className="text-sm text-muted-foreground">No meetings scheduled today.</p>
-              }
-
-              return (
-                <ul className="space-y-0">
-                  {meetings.map((meeting, idx) => {
-                    const isRecommended = recommendedTitles.has(meeting.activity)
-                    const isConflict = today.conflicts.some((c) =>
-                      c.meetingTitles.some((t) => meeting.activity.toLowerCase().includes(t.toLowerCase().slice(0, 15)))
-                    )
-                    return (
-                      <li key={idx}>
-                        <div className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60">
-                            <CalendarDots className="size-5 text-muted-foreground" weight="duotone" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium">
-                              {meeting.activity}
-                              {isRecommended && (
-                                <span className="ml-2 inline-flex align-middle">
-                                  <RecommendedBadge reason={meeting.reason} />
-                                </span>
-                              )}
-                              {isConflict && (
-                                <Badge variant="destructive" className="ml-2 align-middle font-mono text-[10px]">
-                                  Conflict
-                                </Badge>
-                              )}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {getMinutes(meeting.startTime, meeting.endTime)}min
-                            </p>
-                          </div>
-                          <div className="shrink-0 text-right">
-                            <p className="text-sm text-muted-foreground">{meeting.startTime}</p>
-                            <p className="font-mono text-xs text-muted-foreground">{meeting.endTime}</p>
-                          </div>
-                        </div>
-                        {idx < meetings.length - 1 && <Separator />}
-                      </li>
-                    )
-                  })}
-                </ul>
-              )
-            })()}
+            {schedule.length === 0 ? (
+              <EmptyMeetings />
+            ) : (
+              <ul className="space-y-0">
+                {schedule.slice(0, 5).map((meeting, idx, arr) => (
+                  <li key={idx}>
+                    <div className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60">
+                        <CalendarDots className="size-5 text-muted-foreground" weight="duotone" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">
+                          {meeting.title}
+                          {meeting.isRecommended && (
+                            <span className="ml-2 inline-flex align-middle">
+                              <RecommendedBadge reason={meeting.recommendationReason} />
+                            </span>
+                          )}
+                          {meeting.isConflict && (
+                            <AgentReasonTooltip reason={meeting.conflictReason}>
+                              <Badge variant="destructive" className="ml-2 align-middle font-mono text-[10px]">
+                                Conflict
+                              </Badge>
+                            </AgentReasonTooltip>
+                          )}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {meeting.attendeeCount ? `${meeting.attendeeCount} attendees` : ""}
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="text-sm text-muted-foreground">{meeting.startTime}</p>
+                        <p className="font-mono text-xs text-muted-foreground">{meeting.endTime}</p>
+                      </div>
+                    </div>
+                    {idx < arr.length - 1 && <Separator />}
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
 
@@ -305,7 +282,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               <CardTitle className="text-base">Time Allocation</CardTitle>
               <CardDescription>Suggested flow blocks for today</CardDescription>
             </div>
-            <RecommendedBadge reason={today.agentAnalysis} />
+            <RecommendedBadge reason={today.flowRecommendationReason} />
           </CardHeader>
           <CardContent className="flex-1 pb-0">
             <ChartContainer
@@ -350,7 +327,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               {+(totalDeepWork / 60).toFixed(1)}h deep work · {+(totalMeetings / 60).toFixed(1)}h meetings
             </div>
             <div className="leading-none text-muted-foreground">
-              Based on your calendar and work item priorities
+              {today.flowRecommendationReason ?? "Suggested by agent analysis"}
             </div>
           </CardFooter>
         </Card>
@@ -366,13 +343,13 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
           </CardHeader>
           <CardContent>
             {p0.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No P0 tasks today — nice!</p>
+              <EmptyWorkItems />
             ) : (() => {
               const ranking = p0[0]
               const task = resolveWorkItem(ranking.workItemId, workItems)
               return (
                 <a
-                  href={task?.webUrl ?? `https://dev.azure.com/IdentityDivision/Engineering/_workitems/edit/${ranking.workItemId}`}
+                  href={task?.webUrl ?? (adoBaseUrl ? `${adoBaseUrl}/_workitems/edit/${ranking.workItemId}` : "#")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block space-y-4"
@@ -441,7 +418,9 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium">{block.activity}</p>
-                    <p className="text-xs text-muted-foreground">{block.reason}</p>
+                    <AgentReasonTooltip reason={block.reason}>
+                      <p className="text-xs text-muted-foreground">{block.reason}</p>
+                    </AgentReasonTooltip>
                     {wi && (
                       <a href={wi.webUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                         {wi.type} #{wi.id}: {wi.title} ↗
@@ -484,14 +463,16 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                       return (
                         <li key={ranking.workItemId}>
                           <a
-                            href={wi?.webUrl ?? `https://dev.azure.com/IdentityDivision/Engineering/_workitems/edit/${ranking.workItemId}`}
+                            href={wi?.webUrl ?? (adoBaseUrl ? `${adoBaseUrl}/_workitems/edit/${ranking.workItemId}` : "#")}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-between rounded-md p-2 hover:bg-muted transition-colors"
                           >
                             <div className="min-w-0">
                               <p className="truncate text-sm">{wi?.title ?? `Work Item #${ranking.workItemId}`}</p>
-                              <p className="text-xs text-muted-foreground">{ranking.reason}</p>
+                              <AgentReasonTooltip reason={ranking.reason}>
+                                <p className="text-xs text-muted-foreground">{ranking.reason}</p>
+                              </AgentReasonTooltip>
                             </div>
                             <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
                               {wi ? `${wi.type} · ${wi.state}` : `#${ranking.workItemId}`}
@@ -532,10 +513,13 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             </ChartContainer>
             <Separator />
             <div className="space-y-3">
-              {fullWeek.map((day) => (
+              {fullWeek.map((day) => {
+                const isToday = day.date === today.date
+                const isPast = !!day.isPast
+                return (
                 <div
                   key={day.date}
-                  className={`flex items-start gap-3 rounded-md border p-3 ${day.isPast ? "opacity-40" : ""} ${day.isToday ? "border-primary/40 bg-primary/5" : ""}`}
+                  className={`flex items-start gap-3 rounded-md border p-3 ${isPast ? "opacity-40" : ""} ${isToday ? "border-primary/40 bg-primary/5" : ""}`}
                 >
                   <div className="shrink-0 text-center">
                     <p className="font-mono text-lg font-bold">{day.dayOfWeek.slice(0, 3)}</p>
@@ -543,19 +527,24 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      {day.isToday && <Badge className="font-mono text-[10px]">Today</Badge>}
+                      {isToday && <Badge className="font-mono text-[10px]">Today</Badge>}
                       <Badge variant={day.meetingCount === 0 ? "secondary" : "outline"} className="font-mono text-[10px]">
                         {day.meetingCount} meetings
                       </Badge>
                       {day.meetingHours > 0 && <Badge variant="outline" className="font-mono text-[10px]">{day.meetingHours}h</Badge>}
-                      {!day.isPast && day.meetingCount === 0 && (
+                      {!isPast && day.meetingCount === 0 && (
                         <Badge className="font-mono text-[10px] bg-chart-2/20 text-chart-2 border-chart-2/30">Deep work day</Badge>
                       )}
                     </div>
-                    {day.focus && <p className="mt-1 text-xs text-muted-foreground">{day.focus}</p>}
+                    {day.focus && (
+                      <AgentReasonTooltip reason={day.reason}>
+                        <p className="mt-1 text-xs text-muted-foreground">{day.focus}</p>
+                      </AgentReasonTooltip>
+                    )}
                   </div>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </CardContent>
         </Card>
@@ -576,7 +565,9 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                     <p className="text-sm font-medium">{email.subject}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{email.action}</p>
                   </div>
-                  <Badge variant={email.urgency === "high" ? "destructive" : "outline"} className="shrink-0 font-mono text-[10px] uppercase">{email.urgency}</Badge>
+                  <AgentReasonTooltip reason={(email as any).reason}>
+                    <Badge variant={email.urgency === "high" ? "destructive" : "outline"} className="shrink-0 font-mono text-[10px] uppercase">{email.urgency}</Badge>
+                  </AgentReasonTooltip>
                 </div>
               ))}
             </div>

@@ -1,4 +1,6 @@
 export interface HelloData {
+  userName: string
+  adoBaseUrl: string
   today: TodayPlan
   week: WeekDay[]
 }
@@ -8,6 +10,7 @@ export interface TodayPlan {
   dayOfWeek: string
   greeting: string
   agentAnalysis: string
+  flowRecommendationReason: string
   schedule: ScheduleEntry[]
   suggestedFlow: FlowBlock[]
   conflicts: Conflict[]
@@ -23,6 +26,7 @@ export interface ScheduleEntry {
   attendeeCount?: number
   joinLink?: string
   isConflict: boolean
+  conflictReason?: string
   isRecommended: boolean
   recommendationReason?: string
 }
@@ -54,6 +58,7 @@ export interface EmailAction {
   subject: string
   action: string
   urgency: "high" | "medium" | "low"
+  reason: string
 }
 
 export interface WeekDay {
@@ -62,5 +67,6 @@ export interface WeekDay {
   meetingCount: number
   meetingHours: number
   focus: string
+  reason?: string
   isPast?: boolean
 }

@@ -24,6 +24,7 @@ import {
   WORK_ITEM_BUCKET_LABELS,
   normalizeWorkItemState,
 } from "./dashboard-utils"
+import { EmptyWorkItemsTable } from "./empty-states"
 
 interface WorkItemsTableProps {
   ado: DataResult<AdoData>
@@ -88,7 +89,7 @@ export function WorkItemsTable({ ado }: WorkItemsTableProps) {
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={3} className="py-8 text-center text-muted-foreground">
-                  No work items available.
+                  <EmptyWorkItemsTable />
                 </TableCell>
               </TableRow>
             ) : (

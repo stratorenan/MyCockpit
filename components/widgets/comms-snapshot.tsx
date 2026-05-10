@@ -10,6 +10,7 @@ import {
 import { RadialBarChart, RadialBar, PolarAngleAxis } from "recharts"
 import type { DataResult } from "@/types/dashboard"
 import type { WorkIQData, Email } from "@/types/workiq"
+import { EmptyUnreadEmails, EmptyUpcomingMeetings, EmptyImportantEmails } from "./empty-states"
 
 interface CommsSnapshotProps {
   workiqResult: DataResult<WorkIQData>
@@ -106,7 +107,7 @@ export function CommsSnapshot({ workiqResult, filteredEmails }: CommsSnapshotPro
             ) : (
               <div className="rounded-lg border p-3">
                 <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Next Meeting</p>
-                <p className="text-sm text-muted-foreground">No upcoming meetings</p>
+                <EmptyUpcomingMeetings />
               </div>
             )}
           </div>
@@ -144,7 +145,7 @@ export function CommsSnapshot({ workiqResult, filteredEmails }: CommsSnapshotPro
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">No unread emails</p>
+            <EmptyUnreadEmails />
           )}
         </section>
 
@@ -175,9 +176,7 @@ export function CommsSnapshot({ workiqResult, filteredEmails }: CommsSnapshotPro
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              No important emails
-            </p>
+            <EmptyImportantEmails />
           )}
         </section>
       </CardContent>

@@ -13,6 +13,7 @@ import { Bar, BarChart, XAxis, YAxis, Cell } from "recharts"
 import type { DataResult } from "@/types/dashboard"
 import type { WorkIQData, Email, Meeting } from "@/types/workiq"
 import type { AdoData } from "@/types/ado"
+import { EmptyMeetings, EmptyEmails, EmptyWorkItems } from "./empty-states"
 
 interface TodaysFocusProps {
   workiqResult: DataResult<WorkIQData>
@@ -116,7 +117,7 @@ export function TodaysFocus({ workiqResult, adoResult, focusEmails }: TodaysFocu
               </ul>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">No meetings today</p>
+            <EmptyMeetings />
           )}
         </section>
 
@@ -157,7 +158,7 @@ export function TodaysFocus({ workiqResult, adoResult, focusEmails }: TodaysFocu
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">No recent emails</p>
+            <EmptyEmails />
           )}
         </section>
 
@@ -189,9 +190,7 @@ export function TodaysFocus({ workiqResult, adoResult, focusEmails }: TodaysFocu
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              No work items due today
-            </p>
+            <EmptyWorkItems />
           )}
         </section>
       </CardContent>

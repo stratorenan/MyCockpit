@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
+import { EmptyPullRequests } from "./empty-states"
 import {
   ChartContainer,
   ChartTooltip,
@@ -204,7 +205,7 @@ export function AdoOverview({ result }: AdoOverviewProps) {
                 </li>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">No PRs to review</p>
+              <EmptyPullRequests />
             )}
           </ul>
           {reviewPullRequests.length > 0 && (

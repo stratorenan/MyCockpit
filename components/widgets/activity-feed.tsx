@@ -27,6 +27,7 @@ import {
   formatDateTime,
   formatRelativeTime,
 } from "./dashboard-utils"
+import { EmptyActivity } from "./empty-states"
 
 interface ActivityFeedProps {
   ado: DataResult<AdoData>
@@ -158,7 +159,7 @@ export function ActivityFeed({
       <CardContent>
         {items.length === 0 ? (
           <div className="flex h-[320px] items-center justify-center rounded-none border border-dashed border-border/70 text-sm text-muted-foreground">
-            No recent activity to display.
+            <EmptyActivity />
           </div>
         ) : (
           <ul className="space-y-4">
