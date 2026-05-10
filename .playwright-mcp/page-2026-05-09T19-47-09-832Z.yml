@@ -1,0 +1,59 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /
+          - img
+          - generic [ref=e7]: shadcn/ui
+        - navigation [ref=e8]:
+          - link [ref=e9] [cursor=pointer]:
+            - /url: /docs/installation
+            - text: Docs
+          - link [ref=e10] [cursor=pointer]:
+            - /url: /docs/components
+            - text: Components
+          - link [ref=e11] [cursor=pointer]:
+            - /url: /blocks
+            - text: Blocks
+          - link [ref=e12] [cursor=pointer]:
+            - /url: /charts/area
+            - text: Charts
+          - link [ref=e13] [cursor=pointer]:
+            - /url: /docs/directory
+            - text: Directory
+          - link [ref=e14] [cursor=pointer]:
+            - /url: /create
+            - text: Create
+        - generic [ref=e15]:
+          - button [ref=e17]:
+            - generic [ref=e18]: Search...
+          - link [ref=e19] [cursor=pointer]:
+            - /url: https://github.com/shadcn-ui/ui
+            - img
+            - generic [ref=e20]: 114k
+          - button [ref=e21]:
+            - img
+            - generic [ref=e22]: Toggle theme
+          - generic [ref=e23]:
+            - link [ref=e24] [cursor=pointer]:
+              - /url: https://v0.dev/chat/api/open?url=https://ui.shadcn.com/init/v0?preset=buFznsW&base=radix&title=New radix-lyra project
+              - generic [ref=e25]: Open in
+              - img
+            - button [ref=e26]: Create Project
+    - main [ref=e27]:
+      - generic [ref=e30]:
+        - iframe [ref=e33]:
+          
+        - generic [ref=e34]:
+          - button [ref=e35] [cursor=pointer]: "01"
+          - button [ref=e36] [cursor=pointer]: "02"
+  - region "Notifications alt+T"
+  - alert [ref=e38]
+  - dialog "Build your own shadcn/ui" [ref=e42]:
+    - img [ref=e45]
+    - generic [ref=e49]:
+      - heading "Build your own shadcn/ui" [level=2] [ref=e50]
+      - paragraph [ref=e51]: Customize everything from the ground up. Pick your component library, font, color scheme, and more.
+      - paragraph [ref=e52]: Available for all major React frameworks.
+    - button "Get Started" [ref=e54]
