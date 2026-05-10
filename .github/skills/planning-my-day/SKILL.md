@@ -53,7 +53,7 @@ All times MUST be displayed in **Europe/Dublin** timezone.
 
 Use the ADO MCP tools:
 - `wit_my_work_items` with project `Engineering` to get ALL work items assigned to me
-- Fetch full details for EVERY work item returned using `wit_get_work_items_batch_by_ids` (batch in groups of 50 if needed). Include: title, state, type, iteration path, due date, and any remaining work/effort fields
+- Fetch full details for EVERY work item returned using `wit_get_work_items_batch_by_ids` (batch in groups of 50 if needed). Include: title, description (plain text summary, max 500 chars), full description (raw HTML from System.Description — preserve all HTML tags exactly as-is), state, type, iteration path, due date, and any remaining work/effort fields
 - **IMPORTANT**: Every work item you reference in `hello.json` (priorityRanking, suggestedFlow) MUST exist in `ado.json`. If a work item ID appears in the analysis, it MUST be in the raw data file. Fetch ALL items, not just the top N.
 
 ### 1c. Emails
@@ -174,6 +174,7 @@ Write ONLY the AI analysis to `data/hello.json` using the schema in `references/
 - `suggestedFlow` uses `relatedWorkItemId` — same lookup
 - `conflicts` uses `meetingTitles` (short strings) since meeting IDs aren't stable
 - `emailActions` uses `subject` as the key — the Summary page can match to `workiq.json`
+- `salutation` is REQUIRED — a personalized greeting line based on the time of day. Format: "Hello {firstName}, good {morning/afternoon/evening}! Today is {DayOfWeek, Month Day, Year} and this is what I suggest you do:" — the agent MUST determine morning/afternoon/evening based on the current time when the skill runs. Morning = before 12:00, Afternoon = 12:00-17:00, Evening = after 17:00.
 - `greeting` is REQUIRED — a short, warm personalized headline that greets the user by name and tells them the agent has analyzed their day. Example: "Hello Renan! I've analyzed your agenda and this is what I suggest you do." Keep it to one sentence.
 - `agentAnalysis` is REQUIRED — a 1–2 sentence summary of the day with key numbers bolded in the text. Include meeting count, priority items, email actions, and deep work hours. Example: "You have **7 meetings**, **5 priority items**, and **2 email actions** today. You have **5.0h of deep work** available — make the most of it!"
 - `flowRecommendationReason` is REQUIRED — a 1–2 sentence explanation of why the suggested time allocation was chosen (e.g., "5h deep work protects focus for overdue P0 items")
@@ -184,6 +185,19 @@ Write ONLY the AI analysis to `data/hello.json` using the schema in `references/
 
 ### Verify
 
+**Date accuracy check (MANDATORY before writing JSON):**
+Before writing `hello.json`, run this command to get the correct current date and day of week:
+```bash
+date '+%Y-%m-%d %A'
+```
+Use the output to verify:
+- `today.date` matches the current date
+- `today.dayOfWeek` matches the current day of week
+- Each entry in `restOfWeek` has the correct `dayOfWeek` for its `date` — do NOT guess day names, calculate them from the date
+- Dates are consecutive workdays (Mon-Fri) starting from the next weekday after today
+
+**Common LLM error**: Agents frequently get day-of-week wrong (e.g., calling May 12 "Monday" when it's actually Tuesday). ALWAYS verify with the `date` command. If today is Sunday, the week starts Monday = tomorrow. If today is Saturday, Monday = day after tomorrow.
+
 ```bash
 python3 .github/skills/planning-my-day/scripts/validate_output.py data/hello.json data/ado.json
 ```
@@ -192,6 +206,7 @@ python3 .github/skills/planning-my-day/scripts/validate_output.py data/hello.jso
 - [ ] Terminal plan displayed with all sections
 - [ ] All 4 data files written (`workiq.json`, `ado.json`, `github.json`, `hello.json`)
 - [ ] Every `workItemId` in `hello.json` exists in `ado.json` (validation script checks this)
+- [ ] All dates and day-of-week labels verified correct (validation script checks this)
 - [ ] Validation script passes (exit code 0)
 - [ ] Temp files cleaned up
 

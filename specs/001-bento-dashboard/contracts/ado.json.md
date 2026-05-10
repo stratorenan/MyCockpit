@@ -14,6 +14,7 @@
       {
         "id": 12345,
         "title": "Fix login redirect loop",
+        "description": "Users are stuck in an infinite redirect loop when attempting to sign in with expired sessions. Investigate the token refresh flow and fix the redirect handler.",
         "state": "Active",
         "type": "Bug",
         "iterationPath": "Engineering\\2026-Q2\\Sprint 10",

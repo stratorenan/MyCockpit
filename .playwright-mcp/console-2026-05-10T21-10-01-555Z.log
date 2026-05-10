@@ -1,0 +1,35 @@
+[      25ms] [LOG] Test [ChromeHeadless_Browser] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      25ms] [LOG] Test [PhantomJS_Browser] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      25ms] [LOG] Test [PhantomJS_Properties] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [PhantomJS_Bind] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [PhantomJS_WindowHeight] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [Webdriver] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [Selenium] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [ProductSub] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [EvalLength] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [Permissions] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [PhantomWebsocket] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [ChromeObject] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [SafariPushNotification] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [FirefoxInstallTrigger] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [DeviceMemory] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [Int8Array] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [MutationObserver] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [AudioCodecs] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [ScreenMediaQuery] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [TransparentPixel] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [FirefoxOscpu] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      26ms] [LOG] Test [SecretLink] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[      29ms] [LOG] Test [Fingerprint/Botd] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[     351ms] [LOG] Redirecting to https://learning.cloud.microsoft/detail/3dc4ad5d-d434-4d3e-9e24-4109099bc00f#msdynmkt_trackingcontext=6b9bb9e6-2931-47d4-94f5-e8197cfd0000 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[     417ms] [ERROR] The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element. @ https://learning.cloud.microsoft/detail/3dc4ad5d-d434-4d3e-9e24-4109099bc00f#msdynmkt_trackingcontext=6b9bb9e6-2931-47d4-94f5-e8197cfd0000:0
+[    3715ms] [ERROR] The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element. @ https://learning.cloud.microsoft/detail/3dc4ad5d-d434-4d3e-9e24-4109099bc00f#msdynmkt_trackingcontext=6b9bb9e6-2931-47d4-94f5-e8197cfd0000#code=1.ARoAv4j5cvGGr0GRqy180BHbR3m4ELkHbKpInP3RkW9iEw3ZABoaAA.BQABBAIAAAADAOz_BQD0_0V2b1N0c0FydGlmYWN0cwIAAAAAABU9jxBshgM124O6dNarTCB_4Fe5zbWhhMqM7QcCZ0UBnE7WWu_9sDyXJGyLtDwq93T7ak5mL9IlBjfBGFstnhMzzVCcWQQCnNCKxk7pFpYmS-ZUe0zVwvav1wioSeTWtBDo7ERc6nv9iZj1tCBhQgfeby2x4rT64Rd7rgOXl5LB4otTJTpleRzbZo2bxjsbUrtKm9TDCmzK0Ors4sKRM8CisBHH4Gi649jKQxMJG72_eWFCZ_5ST0qMUcqddVU_p0gyQtotSUkwwgnORlECDV189y3MZM8Eykx9KtvhrpwKVbzTw6HYAZU7e7eTBb_Hu8upgwQ3LCf8aGZsHzb1y6wwMLu2dTMYf0ZxX5PZMziQ-mzber5zwHA8pNOzpQwqtZHUdhZgq_gdaaPTiysBU7zd2XdDpFqaQZ_jXA7lUWrap6aiTaB1v8Pmkcf1RPbygWsMwKZKE6y0on5mi6LFrD_Tp44dGgVSeNq1ikVyVW7cAxy9iZHGGesNYFbg7_UbdgcuvOZRj7ZAroP4bBK2z8toa_nfDY1xzYvPbM3SUHlP4e7OZqh5UvqHIB7-o_t9Mw0WIqKjePOHhpa5LgWfQNj6w244HwXgyPJjjA5giYtcvwfPcTAtCFLp8YnGp1aPalbOv30SQa-5dsQ1LlcEa8_mCAe8cuPUMlTpElN4QOmcaIa7QgNw_nA1oDkh2mYLMNGB9KYHLGyo2zOKoBQJ85L6sLU35JJMRoz-yFmcQicp2woc5xCErpEZMnobrSl0iKvQbmbZEDNibGmrQnVj0ShHE3QvBgtejMwKAKoZfa6BPp-O1PhCp1o2ERqKeB0bVk8A-vizMj4CLkNdWxAPXqWJcLfgU2hdowpBB8Vvzia_-2mbC7UsRawFD9jq3UjMAQAMsnxRDMFMiAT-D5BWVGJNrChkPRt_I17RykJT9icZYxY0BeKHBeY7l9G4gDBOUwTrOzcDWF9Kx212ah3lK18fSeOhDl3w35ZMwkzw7xXr4Y0DgGRQpnB8Nu7XzzNf6ENbQroHsBS12aI9bMRRI6HLUQoXd-mD_EK-tju9rHmVglIcHuJx4N1J2HJSTbbe_uXNFAJthBY-cn58PzcjG9Mx9w7bkMLi2JToFULHosw_jZAww7t2BMZPFmeJ6a9YDa6EYANGGPyvZxf6cuISPEDzF-CUCbRgvJ1xKl3A673c1Sh3CXbzQte77aQZUQVnHXUAWfWsk1Z6cHKtl1BZcNCHXba3bxAG8AUa6lKoIPxWN415pQPHHM6m6qJsetP-pIjqgYp0lT0BiJvbHQh9cdu1auxiF2lVm_dazA3tWnvALohK7TigLQ_Rj40t6Nk2nLNANp1nKAL6nUY-9_67PoN7SjK4p8P_mXcKpaRM70mK7edhbJ5mXNC0dGVRTr_MJkiYp0p_bbP_Zl7kaWxawJ2ArRt3_oCBSVUvh_ZkO4wmmnCYXESGbvu7NU5_bD8Q_BOx1MIioVjhkYkVjQ92BMmEEotVufbIAB-fql8bo9vogmfdNboFAC6NDZVlm005vjkkccCcDQ&client_info=eyJ1aWQiOiJkN2I5MTY5My00NjI1LTRiZmItYWQyNS02ZWQzMmRhOWFlMmMiLCJ1dGlkIjoiNzJmOTg4YmYtODZmMS00MWFmLTkxYWItMmQ3Y2QwMTFkYjQ3In0&state=eyJpZCI6IjAxOWUxM2I5LWM0NmMtNzVmNy1iNTgyLWJjMzhiMzFlYzAzZCIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3d&session_state=009ae859-9585-3a1b-6b4a-6548f683d2b3:0
+[    3863ms] ClientAuthError: authorization_code_missing_from_server_response: See https://aka.ms/msal.js.errors#authorization_code_missing_from_server_response for details
+    at s (https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:666)
+    at https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:123741
+    at Vs.handleCodeResponse (https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:123803)
+    at https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:21949
+    at el (https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:140826)
+    at https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:21949
+    at vl.handleResponse (https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:166418)
+    at async vl.handleRedirectPromise (https://learning.cloud.microsoft/static/js/main.2d9f958a.js:2:164144)

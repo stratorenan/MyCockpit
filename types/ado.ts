@@ -8,6 +8,8 @@ export interface AdoData {
 export interface WorkItem {
   id: number
   title: string
+  description?: string
+  fullDescription?: string
   state: string
   type: string
   iterationPath: string

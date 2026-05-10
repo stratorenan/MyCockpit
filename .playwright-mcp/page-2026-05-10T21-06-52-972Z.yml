@@ -1,0 +1,441 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link "MyMSDashboard Personal workspace" [ref=e9] [cursor=pointer]:
+            - /url: /
+            - img [ref=e11]
+            - generic [ref=e13]:
+              - generic [ref=e14]: MyMSDashboard
+              - generic [ref=e15]: Personal workspace
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: Navigation
+          - list [ref=e20]:
+            - listitem [ref=e21]:
+              - link "Dashboard" [ref=e22] [cursor=pointer]:
+                - /url: /
+                - img [ref=e23]
+                - generic [ref=e25]: Dashboard
+            - listitem [ref=e26]:
+              - link "Summary" [ref=e27] [cursor=pointer]:
+                - /url: /summary
+                - img [ref=e28]
+                - generic [ref=e30]: Summary
+            - listitem [ref=e31]:
+              - link "Meetings" [ref=e32] [cursor=pointer]:
+                - /url: "#meetings"
+                - img [ref=e33]
+                - generic [ref=e35]: Meetings
+            - listitem [ref=e36]:
+              - link "Work Items" [ref=e37] [cursor=pointer]:
+                - /url: "#workitems"
+                - img [ref=e38]
+                - generic [ref=e40]: Work Items
+            - listitem [ref=e41]:
+              - link "Pull Requests" [ref=e42] [cursor=pointer]:
+                - /url: "#prs"
+                - img [ref=e43]
+                - generic [ref=e45]: Pull Requests
+            - listitem [ref=e46]:
+              - link "Emails" [ref=e47] [cursor=pointer]:
+                - /url: "#emails"
+                - img [ref=e48]
+                - generic [ref=e50]: Emails
+            - listitem [ref=e51]:
+              - link "GitHub" [ref=e52] [cursor=pointer]:
+                - /url: "#github"
+                - img [ref=e53]
+                - generic [ref=e55]: GitHub
+        - generic [ref=e56]:
+          - generic [ref=e57]: Data Sources
+          - list [ref=e59]:
+            - listitem [ref=e60]:
+              - button "IdentityDivision" [ref=e61]:
+                - generic [ref=e63]: IdentityDivision
+            - listitem [ref=e64]:
+              - button "Work IQ" [ref=e65]:
+                - generic [ref=e67]: Work IQ
+            - listitem [ref=e68]:
+              - button "GitHub" [ref=e69]:
+                - generic [ref=e71]: GitHub
+      - list [ref=e73]:
+        - listitem
+        - listitem [ref=e74]:
+          - button "Settings" [ref=e75]:
+            - img [ref=e76]
+            - generic [ref=e78]: Settings
+    - main [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e82]:
+          - button "Toggle Sidebar" [ref=e83]:
+            - img
+            - generic [ref=e84]: Toggle Sidebar
+          - generic [ref=e85]:
+            - heading "Summary" [level=1] [ref=e86]
+            - paragraph [ref=e87]: Sunday, 10 May 2026
+        - generic [ref=e90]:
+          - img [ref=e92]
+          - generic [ref=e94]:
+            - paragraph [ref=e95]: "Hello Renan, good evening! Today is Sunday, May 10, 2026 and this is what I suggest you do:"
+            - paragraph [ref=e96]: It's Sunday but you have 7 meetings from 15:35 onwards. Your morning is clear — use it for the patent signature (deadline May 14) and your P0 design work. The Risk Agent Standup at 16:05 is your must-attend; the 16:10 block has 3 overlapping office hours you can skip.
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - generic [ref=e100]:
+                - generic [ref=e101]: Confirmed Meetings
+                - generic [ref=e102]: Your accepted meetings today
+              - generic [ref=e103]: 0 meetings
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - img
+              - generic [ref=e108]: No meetings today
+              - generic [ref=e109]: Your calendar is clear — use this time for deep focused work.
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - generic [ref=e112]:
+                - generic [ref=e113]: Time Allocation
+                - generic [ref=e114]: Suggested flow blocks for today
+              - generic [ref=e115]:
+                - img
+                - text: Recommended
+            - generic [ref=e120]:
+              - generic [ref=e121]: 5h deep work · 1.8h meetings
+              - generic [ref=e123]:
+                - img [ref=e124]
+                - generic [ref=e126]: 6.5h of deep work before meetings start at 15:35. Patent signature first (hard deadline May 14), then P0 design work in two 2-3h blocks. Afternoon meetings are clustered — attend only the a11y sync and standup.
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - generic [ref=e129]:
+                - generic [ref=e130]: Focus Now
+                - generic [ref=e131]: "Your #1 task for today"
+              - generic [ref=e132]:
+                - img
+                - text: Recommended
+            - generic [ref=e134]:
+              - 'button "P0 Task In Progress UX: Spec Review Action Items – Phase Rollout UX Redesign Phase Rollout UX Redesign — redesign phase rollout actions, add what-if explanations, design agent verdicts UI, manual override handling, notification logic, and drift behavior. 6 action items, 3 completed." [ref=e135] [cursor=pointer]':
+                - generic [ref=e136]:
+                  - generic [ref=e137]: P0
+                  - generic [ref=e138]: Task
+                  - generic [ref=e139]: In Progress
+                - paragraph [ref=e140]: "UX: Spec Review Action Items – Phase Rollout UX Redesign"
+                - paragraph [ref=e141]: Phase Rollout UX Redesign — redesign phase rollout actions, add what-if explanations, design agent verdicts UI, manual override handling, notification logic, and drift behavior. 6 action items, 3 completed.
+              - paragraph [ref=e143]:
+                - generic [ref=e144]:
+                  - img [ref=e145]
+                  - generic [ref=e147]: In Progress — present at Tuesday's GS Design Sync at 16:35
+              - generic [ref=e148]:
+                - paragraph [ref=e149]: Scheduled deep work
+                - paragraph [ref=e150]: 09:30–12:30
+                - paragraph [ref=e151]: 180 minutes allocated
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - generic [ref=e155]: Suggested Flow — Today
+            - generic [ref=e157]:
+              - generic [ref=e158]:
+                - generic [ref=e160]:
+                  - paragraph [ref=e161]: 09:00–09:30
+                  - paragraph [ref=e162]: admin
+                - generic [ref=e163]:
+                  - paragraph [ref=e164]: Patent documents — print, sign, scan, reply-all
+                  - paragraph [ref=e166]:
+                    - generic [ref=e167]:
+                      - img [ref=e168]
+                      - generic [ref=e170]: Hard deadline May 14 — get this done first
+                - generic [ref=e171]: 30m
+              - generic [ref=e172]:
+                - generic [ref=e174]:
+                  - paragraph [ref=e175]: 09:30–12:30
+                  - paragraph [ref=e176]: deep work
+                - generic [ref=e177]:
+                  - paragraph [ref=e178]: Phase Rollout UX Redesign
+                  - paragraph [ref=e180]:
+                    - generic [ref=e181]:
+                      - img [ref=e182]
+                      - generic [ref=e184]: P0 In Progress — present progress at Tuesday's GS Design Sync
+                  - 'button "Task #3590508: UX: Spec Review Action Items – Phase Rollout UX Redesign ↗" [ref=e185] [cursor=pointer]'
+                - generic [ref=e186]: 180m
+              - generic [ref=e187]:
+                - generic [ref=e189]:
+                  - paragraph [ref=e190]: 12:30–13:30
+                  - paragraph [ref=e191]: break
+                - generic [ref=e192]:
+                  - paragraph [ref=e193]: Lunch
+                  - paragraph [ref=e195]:
+                    - generic [ref=e196]:
+                      - img [ref=e197]
+                      - generic [ref=e199]: Recharge before afternoon meetings
+                - generic [ref=e200]: 60m
+              - generic [ref=e201]:
+                - generic [ref=e203]:
+                  - paragraph [ref=e204]: 13:30–15:30
+                  - paragraph [ref=e205]: deep work
+                - generic [ref=e206]:
+                  - paragraph [ref=e207]: WOW Dashboard feedback changes
+                  - paragraph [ref=e209]:
+                    - generic [ref=e210]:
+                      - img [ref=e211]
+                      - generic [ref=e213]: P0 In Progress — admin share feedback needs completing
+                  - 'button "Task #3582134: WOW Dashboard Admin Share feedback changes ↗" [ref=e214] [cursor=pointer]'
+                - generic [ref=e215]: 120m
+              - generic [ref=e216]:
+                - generic [ref=e218]:
+                  - paragraph [ref=e219]: 15:35–16:00
+                  - paragraph [ref=e220]: meeting
+                - generic [ref=e221]:
+                  - paragraph [ref=e222]: Accessibility w agency into figma (with Terris/Eva)
+                  - paragraph [ref=e224]:
+                    - generic [ref=e225]:
+                      - img [ref=e226]
+                      - generic [ref=e228]: Small group — directly relevant to your a11y compliance email
+                - generic [ref=e229]: 25m
+              - generic [ref=e230]:
+                - generic [ref=e232]:
+                  - paragraph [ref=e233]: 16:05–16:30
+                  - paragraph [ref=e234]: meeting
+                - generic [ref=e235]:
+                  - paragraph [ref=e236]: Risk Agent Standup
+                  - paragraph [ref=e238]:
+                    - generic [ref=e239]:
+                      - img [ref=e240]
+                      - generic [ref=e242]: Must-attend standup — your active sprint work depends on this
+                - generic [ref=e243]: 25m
+              - generic [ref=e244]:
+                - generic [ref=e246]:
+                  - paragraph [ref=e247]: 20:05–21:00
+                  - paragraph [ref=e248]: meeting
+                - generic [ref=e249]:
+                  - paragraph [ref=e250]: Entra UX Excellence Design Share (optional)
+                  - paragraph [ref=e252]:
+                    - generic [ref=e253]:
+                      - img [ref=e254]
+                      - generic [ref=e256]: Large group share — attend if energy permits, skip if deep work was productive
+                - generic [ref=e257]: 55m
+          - generic [ref=e258]:
+            - generic [ref=e260]: This Week
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - generic [ref=e267]:
+                  - paragraph [ref=e268]: Mon
+                  - paragraph [ref=e269]: "11"
+                - generic [ref=e270]:
+                  - generic [ref=e271]:
+                    - generic [ref=e272]: 7 meetings
+                    - generic [ref=e273]: 4.5h
+                  - paragraph [ref=e274]:
+                    - generic [ref=e275]:
+                      - img [ref=e276]
+                      - generic [ref=e278]: Heavy PM (15:35-21:00). UX AI Day, Risk Agent Standup, Admin Design Weekly Share. Morning is your deep work window.
+              - generic [ref=e279]:
+                - generic [ref=e280]:
+                  - paragraph [ref=e281]: Tue
+                  - paragraph [ref=e282]: "12"
+                - generic [ref=e283]:
+                  - generic [ref=e284]:
+                    - generic [ref=e285]: 7 meetings
+                    - generic [ref=e286]: 4.5h
+                  - paragraph [ref=e287]:
+                    - generic [ref=e288]:
+                      - img [ref=e289]
+                      - generic [ref=e291]: Joel 1:1 at 16:00, GS Design Sync at 16:35 — present Phase Rollout progress. Morning deep work.
+              - generic [ref=e292]:
+                - generic [ref=e293]:
+                  - paragraph [ref=e294]: Wed
+                  - paragraph [ref=e295]: "13"
+                - generic [ref=e296]:
+                  - generic [ref=e297]:
+                    - generic [ref=e298]: 13 meetings
+                    - generic [ref=e299]: 8h
+                  - paragraph [ref=e300]:
+                    - generic [ref=e301]:
+                      - img [ref=e302]
+                      - generic [ref=e304]: HEAVIEST day — 13 meetings, massive conflict zone 16:00-17:00. Frank 1:1 at 14:35. Good State Spec Review at 18:05. Patent deadline.
+              - generic [ref=e305]:
+                - generic [ref=e306]:
+                  - paragraph [ref=e307]: Thu
+                  - paragraph [ref=e308]: "14"
+                - generic [ref=e309]:
+                  - generic [ref=e310]:
+                    - generic [ref=e311]: 5 meetings
+                    - generic [ref=e312]: 3.5h
+                  - paragraph [ref=e313]:
+                    - generic [ref=e314]:
+                      - img [ref=e315]
+                      - generic [ref=e317]: Sprint S3 ends today. Fluent UI OH at 14:30. Sharing and Caring at 15:40. Close out In Progress items.
+              - generic [ref=e318]:
+                - generic [ref=e319]:
+                  - paragraph [ref=e320]: Fri
+                  - paragraph [ref=e321]: "15"
+                - generic [ref=e322]:
+                  - generic [ref=e323]:
+                    - generic [ref=e324]: 0 meetings
+                    - generic [ref=e325]: Deep work day
+                  - paragraph [ref=e326]:
+                    - generic [ref=e327]:
+                      - img [ref=e328]
+                      - generic [ref=e330]: Meeting-free. Wrap up sprint, review all In Review items, plan next sprint.
+        - generic [ref=e332]:
+          - generic [ref=e334]: Work Item Priorities
+          - generic [ref=e335]:
+            - generic [ref=e336]:
+              - generic [ref=e337]:
+                - heading "P0 — Must Do" [level=3] [ref=e339]
+                - generic [ref=e340]: "4"
+              - list [ref=e341]:
+                - listitem [ref=e342]:
+                  - 'button "UX: Spec Review Action Items – Phase Rollout UX Redesign In Progress — present at Tuesday''s GS Design Sync at 16:35 Task · In Progress" [ref=e343] [cursor=pointer]':
+                    - generic [ref=e344]:
+                      - paragraph [ref=e345]: "UX: Spec Review Action Items – Phase Rollout UX Redesign"
+                      - paragraph [ref=e347]:
+                        - generic [ref=e348]:
+                          - img [ref=e349]
+                          - generic [ref=e351]: In Progress — present at Tuesday's GS Design Sync at 16:35
+                    - generic [ref=e352]: Task · In Progress
+                - listitem [ref=e353]:
+                  - button "WOW Dashboard Admin Share feedback changes In Progress — admin share feedback changes needed Task · In Progress" [ref=e354] [cursor=pointer]:
+                    - generic [ref=e355]:
+                      - paragraph [ref=e356]: WOW Dashboard Admin Share feedback changes
+                      - paragraph [ref=e358]:
+                        - generic [ref=e359]:
+                          - img [ref=e360]
+                          - generic [ref=e362]: In Progress — admin share feedback changes needed
+                    - generic [ref=e363]: Task · In Progress
+                - listitem [ref=e364]:
+                  - 'button "UX: ISP LT Sync Feedback — Simplify, Clarify Agent Value, Define Scope In Progress — ISP LT sync feedback: simplify, clarify agent value Task · In Progress" [ref=e365] [cursor=pointer]':
+                    - generic [ref=e366]:
+                      - paragraph [ref=e367]: "UX: ISP LT Sync Feedback — Simplify, Clarify Agent Value, Define Scope"
+                      - paragraph [ref=e369]:
+                        - generic [ref=e370]:
+                          - img [ref=e371]
+                          - generic [ref=e373]: "In Progress — ISP LT sync feedback: simplify, clarify agent value"
+                    - generic [ref=e374]: Task · In Progress
+                - listitem [ref=e375]:
+                  - 'button "Guide: Using Agency + Playwright to Review Prototypes in Browser In Progress — Agency + Playwright guide Product Backlog Item · In Progress" [ref=e376] [cursor=pointer]':
+                    - generic [ref=e377]:
+                      - paragraph [ref=e378]: "Guide: Using Agency + Playwright to Review Prototypes in Browser"
+                      - paragraph [ref=e380]:
+                        - generic [ref=e381]:
+                          - img [ref=e382]
+                          - generic [ref=e384]: In Progress — Agency + Playwright guide
+                    - generic [ref=e385]: Product Backlog Item · In Progress
+            - generic [ref=e386]:
+              - generic [ref=e387]:
+                - heading "P1 — Should Do" [level=3] [ref=e389]
+                - generic [ref=e390]: "5"
+              - list [ref=e391]:
+                - listitem [ref=e392]:
+                  - 'button "Write quick-start guide: Agency + Playwright for prototype design review In Review — check for feedback on quick-start guide Task · In Review" [ref=e393] [cursor=pointer]':
+                    - generic [ref=e394]:
+                      - paragraph [ref=e395]: "Write quick-start guide: Agency + Playwright for prototype design review"
+                      - paragraph [ref=e397]:
+                        - generic [ref=e398]:
+                          - img [ref=e399]
+                          - generic [ref=e401]: In Review — check for feedback on quick-start guide
+                    - generic [ref=e402]: Task · In Review
+                - listitem [ref=e403]:
+                  - 'button "DESIGN: Finalize landscape view design (replacing Phase 0) In Review — landscape view design needs sign-off Product Backlog Item · In Review" [ref=e404] [cursor=pointer]':
+                    - generic [ref=e405]:
+                      - paragraph [ref=e406]: "DESIGN: Finalize landscape view design (replacing Phase 0)"
+                      - paragraph [ref=e408]:
+                        - generic [ref=e409]:
+                          - img [ref=e410]
+                          - generic [ref=e412]: In Review — landscape view design needs sign-off
+                    - generic [ref=e413]: Product Backlog Item · In Review
+                - listitem [ref=e414]:
+                  - 'button "DESIGN: UX for AI-generated phased rollout plan for PIM In Review — AI-generated phased rollout for PIM Product Backlog Item · In Review" [ref=e415] [cursor=pointer]':
+                    - generic [ref=e416]:
+                      - paragraph [ref=e417]: "DESIGN: UX for AI-generated phased rollout plan for PIM"
+                      - paragraph [ref=e419]:
+                        - generic [ref=e420]:
+                          - img [ref=e421]
+                          - generic [ref=e423]: In Review — AI-generated phased rollout for PIM
+                    - generic [ref=e424]: Product Backlog Item · In Review
+                - listitem [ref=e425]:
+                  - 'button "UX: GS Design Sync Feedback — Phase Rollout UX, Admin Confidence, AI Cohort Selection To Do — GS Design Sync feedback items Task · To Do" [ref=e426] [cursor=pointer]':
+                    - generic [ref=e427]:
+                      - paragraph [ref=e428]: "UX: GS Design Sync Feedback — Phase Rollout UX, Admin Confidence, AI Cohort Selection"
+                      - paragraph [ref=e430]:
+                        - generic [ref=e431]:
+                          - img [ref=e432]
+                          - generic [ref=e434]: To Do — GS Design Sync feedback items
+                    - generic [ref=e435]: Task · To Do
+                - listitem [ref=e436]:
+                  - button "App Lifecycle Agent Integration To Do — scope App Lifecycle Agent integration Task · To Do" [ref=e437] [cursor=pointer]:
+                    - generic [ref=e438]:
+                      - paragraph [ref=e439]: App Lifecycle Agent Integration
+                      - paragraph [ref=e441]:
+                        - generic [ref=e442]:
+                          - img [ref=e443]
+                          - generic [ref=e445]: To Do — scope App Lifecycle Agent integration
+                    - generic [ref=e446]: Task · To Do
+            - generic [ref=e447]:
+              - generic [ref=e448]:
+                - heading "P2 — Nice to Do" [level=3] [ref=e450]
+                - generic [ref=e451]: "5"
+              - list [ref=e452]:
+                - listitem [ref=e453]:
+                  - 'button "DESIGN: First run experience for Good State New — first run experience for Good State Product Backlog Item · New" [ref=e454] [cursor=pointer]':
+                    - generic [ref=e455]:
+                      - paragraph [ref=e456]: "DESIGN: First run experience for Good State"
+                      - paragraph [ref=e458]:
+                        - generic [ref=e459]:
+                          - img [ref=e460]
+                          - generic [ref=e462]: New — first run experience for Good State
+                    - generic [ref=e463]: Product Backlog Item · New
+                - listitem [ref=e464]:
+                  - 'button "DESIGN: My Tenant Posture page New — Tenant Posture page design Product Backlog Item · New" [ref=e465] [cursor=pointer]':
+                    - generic [ref=e466]:
+                      - paragraph [ref=e467]: "DESIGN: My Tenant Posture page"
+                      - paragraph [ref=e469]:
+                        - generic [ref=e470]:
+                          - img [ref=e471]
+                          - generic [ref=e473]: New — Tenant Posture page design
+                    - generic [ref=e474]: Product Backlog Item · New
+                - listitem [ref=e475]:
+                  - 'button "DESIGN: break-glass account scenarios New — break-glass account scenarios Product Backlog Item · New" [ref=e476] [cursor=pointer]':
+                    - generic [ref=e477]:
+                      - paragraph [ref=e478]: "DESIGN: break-glass account scenarios"
+                      - paragraph [ref=e480]:
+                        - generic [ref=e481]:
+                          - img [ref=e482]
+                          - generic [ref=e484]: New — break-glass account scenarios
+                    - generic [ref=e485]: Product Backlog Item · New
+                - listitem [ref=e486]:
+                  - 'button "DESIGN: Proceed/pause recommendations for campaigns New — proceed/pause recommendations for campaigns Product Backlog Item · New" [ref=e487] [cursor=pointer]':
+                    - generic [ref=e488]:
+                      - paragraph [ref=e489]: "DESIGN: Proceed/pause recommendations for campaigns"
+                      - paragraph [ref=e491]:
+                        - generic [ref=e492]:
+                          - img [ref=e493]
+                          - generic [ref=e495]: New — proceed/pause recommendations for campaigns
+                    - generic [ref=e496]: Product Backlog Item · New
+                - listitem [ref=e497]:
+                  - 'button "DESIGN: Phishing resistance MFA campaign UX New — phishing resistance MFA campaign UX Product Backlog Item · New" [ref=e498] [cursor=pointer]':
+                    - generic [ref=e499]:
+                      - paragraph [ref=e500]: "DESIGN: Phishing resistance MFA campaign UX"
+                      - paragraph [ref=e502]:
+                        - generic [ref=e503]:
+                          - img [ref=e504]
+                          - generic [ref=e506]: New — phishing resistance MFA campaign UX
+                    - generic [ref=e507]: Product Backlog Item · New
+        - generic [ref=e508]:
+          - generic [ref=e510]: Email Action Items
+          - generic [ref=e512]:
+            - generic [ref=e513]:
+              - generic [ref=e515]:
+                - paragraph [ref=e516]: "[EXTERNAL] Your Immediate Action Required – 507708-US02"
+                - paragraph [ref=e517]: "Print, sign, scan, and reply-all with signed patent documents. Deadline: May 14."
+              - generic [ref=e518]: high
+            - generic [ref=e519]:
+              - generic [ref=e521]:
+                - paragraph [ref=e522]: "Due May 31: Accessibility action requested for Enterprise App Management"
+                - paragraph [ref=e523]: Review MAS compliance status — you're listed as Designer Owner. Coordinate with PM/Eng.
+              - generic [ref=e524]: medium
+            - generic [ref=e525]:
+              - generic [ref=e527]:
+                - paragraph [ref=e528]: IDNA Leadership Connect – Submit feedback
+                - paragraph [ref=e529]: Optional — submit feedback form for gift card entry
+              - generic [ref=e530]: low
+  - button "Open Next.js Dev Tools" [ref=e536] [cursor=pointer]:
+    - img [ref=e537]

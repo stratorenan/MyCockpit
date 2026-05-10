@@ -6,6 +6,7 @@
     "today": {
       "date": "2026-05-10",
       "dayOfWeek": "Saturday",
+      "salutation": "Hello Renan, good evening! Today is Saturday, May 10, 2026 and this is what I suggest you do:",
       "greeting": "Hello Renan! I've analyzed your agenda and this is what I suggest you do.",
       "agentAnalysis": "You have **0 meetings**, **3 priority items**, and **1 email action** today. You have **7.8h of deep work** available — a rare full day to push your P0 items forward!",
       "flowRecommendationReason": "5h deep work protects your focus for the overdue P0 items. Meetings are clustered in the afternoon to preserve morning flow.",

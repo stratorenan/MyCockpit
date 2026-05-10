@@ -1,0 +1,26 @@
+[    2861ms] [LOG] Test [ChromeHeadless_Browser] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [PhantomJS_Browser] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [PhantomJS_Properties] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [PhantomJS_Bind] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [PhantomJS_WindowHeight] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [Webdriver] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [Selenium] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [ProductSub] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [EvalLength] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [Permissions] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [PhantomWebsocket] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [ChromeObject] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [SafariPushNotification] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [FirefoxInstallTrigger] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [DeviceMemory] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [Int8Array] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [MutationObserver] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [AudioCodecs] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [ScreenMediaQuery] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [TransparentPixel] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [FirefoxOscpu] result: 3 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2861ms] [LOG] Test [SecretLink] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    2863ms] [LOG] Test [Fingerprint/Botd] result: 1 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    3025ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://public-usa.mkt.dynamics.com/favicon.ico:0
+[    3168ms] [LOG] Redirecting to https://learning.cloud.microsoft/detail/3dc4ad5d-d434-4d3e-9e24-4109099bc00f#msdynmkt_trackingcontext=6b9bb9e6-2931-47d4-94f5-e8197cfd0000 @ https://rdrect-usa1.mkt.dynamics.com/botdetection/BotDetection/BotDetection.bundle.js:1
+[    4349ms] [ERROR] The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element. @ https://learning.cloud.microsoft/detail/3dc4ad5d-d434-4d3e-9e24-4109099bc00f#msdynmkt_trackingcontext=6b9bb9e6-2931-47d4-94f5-e8197cfd0000:0

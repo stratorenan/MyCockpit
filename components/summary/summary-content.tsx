@@ -7,6 +7,7 @@ import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CalendarDots, Sparkle } from "@phosphor-icons/react"
 import { EmptyMeetings, EmptyWorkItems } from "@/components/widgets/empty-states"
+import { WorkItemDialog } from "@/components/work-item-dialog"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import {
   ChartContainer,
@@ -65,10 +66,7 @@ function AgentReasonTooltip({ reason, children }: { reason?: string; children: R
         <span className="cursor-default">{children}</span>
       </TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-[300px] text-xs">
-        <div className="flex items-start gap-2">
-          <Sparkle className="mt-0.5 size-3 shrink-0 text-muted-foreground" weight="fill" />
-          <p>{reason}</p>
-        </div>
+        <p>{reason}</p>
       </TooltipContent>
     </Tooltip>
   )
@@ -110,6 +108,15 @@ function resolveWorkItem(id: number, workItems: WorkItem[]): WorkItem | undefine
   return workItems.find((wi) => wi.id === id)
 }
 
+function AgentText({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={`inline-flex items-start gap-1.5 ${className ?? ""}`}>
+      <Sparkle size={12} weight="fill" className="mt-0.5 shrink-0 text-primary" />
+      <span>{children}</span>
+    </span>
+  )
+}
+
 export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   if (hello.status === "error") {
     return (
@@ -141,6 +148,15 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   const week: WeekDay[] = (hello.data as any).week ?? (hello.data as any).restOfWeek ?? []
   const workItems = ado.status === "ok" ? ado.data.workItems : []
 
+  // Dialog state for work item detail
+  const [selectedWorkItem, setSelectedWorkItem] = React.useState<WorkItem | null>(null)
+  const [dialogOpen, setDialogOpen] = React.useState(false)
+
+  function openWorkItem(wi: WorkItem) {
+    setSelectedWorkItem(wi)
+    setDialogOpen(true)
+  }
+
   // Flow time allocation
   const flowTypeMap = new Map<string, number>()
   for (const block of today.suggestedFlow) {
@@ -164,16 +180,14 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   // Week data — directly from skill output (full Mon–Fri)
   const fullWeek = week
 
+
   const weekData = fullWeek.map((d) => ({
     day: d.dayOfWeek.slice(0, 3),
     meetingHours: d.meetingHours,
     meetingCount: d.meetingCount,
     isPast: !!d.isPast,
     isToday: d.date === today.date,
-    fill: d.isPast ? "var(--muted-foreground)"
-      : d.date === today.date ? "var(--chart-1)"
-      : d.meetingHours === 0 ? "var(--chart-2)"
-      : d.meetingHours > 3 ? "var(--chart-5)" : "var(--chart-3)",
+    fill: d.meetingHours === 0 ? "var(--chart-2)" : d.meetingHours > 3 ? "var(--chart-5)" : "var(--chart-3)",
   }))
 
   // Group priorities
@@ -199,20 +213,18 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
 
       {/* Greeting */}
       <section className="mb-8">
-        <div className="rounded-lg border bg-card/60 p-6">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl">
-              ✨
+        <div className="rounded-lg border bg-card/60 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10">
+              <Sparkle size={20} weight="fill" className="text-primary" />
             </div>
-            <div className="space-y-2">
-              <h2 className="text-xl font-semibold tracking-tight">
+            <div className="min-w-0">
+              <p className="text-base font-medium">
+                {today.salutation}
+              </p>
+              <p className="text-sm text-muted-foreground">
                 {today.greeting}
-              </h2>
-              {today.agentAnalysis && (
-                <p className="text-sm text-muted-foreground">
-                  {today.agentAnalysis}
-                </p>
-              )}
+              </p>
             </div>
           </div>
         </div>
@@ -327,17 +339,19 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               {+(totalDeepWork / 60).toFixed(1)}h deep work · {+(totalMeetings / 60).toFixed(1)}h meetings
             </div>
             <div className="leading-none text-muted-foreground">
-              {today.flowRecommendationReason ?? "Suggested by agent analysis"}
+              <AgentText>{today.flowRecommendationReason ?? "Suggested by agent analysis"}</AgentText>
             </div>
           </CardFooter>
         </Card>
 
-        {/* Top Priority Task */}
+        {/* Focus Now — Top ADO Task */}
         <Card className="border-border/70">
           <CardHeader className="flex flex-row items-start justify-between">
             <div>
-              <CardTitle className="text-base">Top Priority</CardTitle>
-              <CardDescription>Most important task for today</CardDescription>
+              <CardTitle className="text-base">
+                Focus Now
+              </CardTitle>
+              <CardDescription className="mt-1">Your #1 task for today</CardDescription>
             </div>
             <RecommendedBadge reason={p0[0]?.reason} />
           </CardHeader>
@@ -347,18 +361,17 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             ) : (() => {
               const ranking = p0[0]
               const task = resolveWorkItem(ranking.workItemId, workItems)
+              const deepWorkBlock = today.suggestedFlow.find(
+                (b) => b.type === "deep-work" && b.relatedWorkItemId === ranking.workItemId
+              )
               return (
-                <a
-                  href={task?.webUrl ?? (adoBaseUrl ? `${adoBaseUrl}/_workitems/edit/${ranking.workItemId}` : "#")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block space-y-4"
-                >
-                  <div className="rounded-lg border border-border/60 bg-background/60 p-4 transition-colors hover:bg-muted">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="destructive" className="font-mono text-[10px]">
-                        {ranking.priority}
-                      </Badge>
+                <div className="space-y-4">
+                  <button
+                    onClick={() => task && openWorkItem(task)}
+                    className="block w-full rounded-lg border border-border/60 bg-background/60 p-4 transition-colors hover:bg-muted text-left cursor-pointer"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="destructive" className="font-mono text-[10px]">{ranking.priority}</Badge>
                       {task && (
                         <>
                           <Badge variant="outline" className="font-mono text-[10px]">{task.type}</Badge>
@@ -367,133 +380,77 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                       )}
                     </div>
                     <p className="mt-3 text-sm font-medium leading-snug">{task?.title ?? `Work Item #${ranking.workItemId}`}</p>
-                    <p className="mt-2 text-xs text-muted-foreground">{ranking.reason}</p>
-                    {task?.dueDate && (
-                      <p className="mt-1 font-mono text-xs text-muted-foreground">
-                        Due: {new Date(task.dueDate).toLocaleDateString("en-IE", { month: "short", day: "numeric", year: "numeric" })}
+                    {task?.description && (
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        {task.description}
                       </p>
                     )}
+                  </button>
+
+                  <div className="flex items-start gap-2 rounded-md border border-dashed border-border/60 p-3">
+                    <p className="text-xs text-muted-foreground"><AgentText>{ranking.reason}</AgentText></p>
                   </div>
 
-                  {p0.length > 1 && (
-                    <div className="space-y-2">
-                      <p className="text-[11px] uppercase tracking-widest text-muted-foreground">
-                        {p0.length - 1} more P0 {p0.length - 1 === 1 ? "task" : "tasks"}
-                      </p>
-                      {p0.slice(1, 4).map((item) => {
-                        const wi = resolveWorkItem(item.workItemId, workItems)
-                        return (
-                          <div key={item.workItemId} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted transition-colors">
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--chart-5)" }} />
-                            <span className="truncate">{wi?.title ?? `#${item.workItemId}`}</span>
-                          </div>
-                        )
-                      })}
+                  {deepWorkBlock && (
+                    <div className="rounded-md border border-border/60 p-3">
+                      <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Scheduled deep work</p>
+                      <p className="mt-1 font-mono text-sm font-bold">{deepWorkBlock.startTime}–{deepWorkBlock.endTime}</p>
+                      <p className="text-xs text-muted-foreground">{getMinutes(deepWorkBlock.startTime, deepWorkBlock.endTime)} minutes allocated</p>
                     </div>
                   )}
-                </a>
+                </div>
               )
             })()}
           </CardContent>
         </Card>
       </div>
 
-      {/* Suggested Flow Timeline */}
-      <Card className="mb-6 border-border/70">
-        <CardHeader>
-          <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Suggested Flow — Today
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-2">
-            {today.suggestedFlow.map((block, i) => {
-              const wi = block.relatedWorkItemId ? resolveWorkItem(block.relatedWorkItemId, workItems) : undefined
-              return (
-                <div key={i} className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-muted/50">
-                  <div className="h-full w-1 shrink-0 self-stretch rounded-full" style={{ backgroundColor: flowTypeColor[block.type], minHeight: 32 }} />
-                  <div className="shrink-0 w-28">
-                    <p className="font-mono text-sm font-bold">{block.startTime}–{block.endTime}</p>
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{block.type.replace("-", " ")}</p>
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{block.activity}</p>
-                    <AgentReasonTooltip reason={block.reason}>
-                      <p className="text-xs text-muted-foreground">{block.reason}</p>
-                    </AgentReasonTooltip>
-                    {wi && (
-                      <a href={wi.webUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                        {wi.type} #{wi.id}: {wi.title} ↗
-                      </a>
-                    )}
-                  </div>
-                  <Badge variant="outline" className="shrink-0 font-mono text-[10px]">{getMinutes(block.startTime, block.endTime)}m</Badge>
-                </div>
-              )
-            })}
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Bottom Row */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        {/* Priority List — resolved from ado.json */}
+      {/* Suggested Flow + Focus Task Row */}
+      <div className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-[1fr_0.6fr]">
+        {/* Suggested Flow Timeline */}
         <Card className="border-border/70">
           <CardHeader>
-            <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Work Item Priorities
+            <CardTitle className="text-base">
+              Suggested Flow — Today
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            {[
-              { label: "P0 — Must Do", items: p0, color: "var(--chart-5)" },
-              { label: "P1 — Should Do", items: p1, color: "var(--chart-3)" },
-              { label: "P2 — Nice to Do", items: p2, color: "var(--chart-1)" },
-            ].map((group) => (
-              <section key={group.label}>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: group.color }} />
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{group.label}</h3>
-                  <Badge variant="outline" className="ml-auto font-mono text-[10px]">{group.items.length}</Badge>
-                </div>
-                {group.items.length > 0 ? (
-                  <ul className="space-y-1">
-                    {group.items.map((ranking) => {
-                      const wi = resolveWorkItem(ranking.workItemId, workItems)
-                      return (
-                        <li key={ranking.workItemId}>
-                          <a
-                            href={wi?.webUrl ?? (adoBaseUrl ? `${adoBaseUrl}/_workitems/edit/${ranking.workItemId}` : "#")}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between rounded-md p-2 hover:bg-muted transition-colors"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-sm">{wi?.title ?? `Work Item #${ranking.workItemId}`}</p>
-                              <AgentReasonTooltip reason={ranking.reason}>
-                                <p className="text-xs text-muted-foreground">{ranking.reason}</p>
-                              </AgentReasonTooltip>
-                            </div>
-                            <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
-                              {wi ? `${wi.type} · ${wi.state}` : `#${ranking.workItemId}`}
-                            </span>
-                          </a>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-muted-foreground pl-5">None</p>
-                )}
-              </section>
-            ))}
+          <CardContent>
+            <div className="space-y-2">
+              {today.suggestedFlow.map((block, i) => {
+                const wi = block.relatedWorkItemId ? resolveWorkItem(block.relatedWorkItemId, workItems) : undefined
+                return (
+                  <div key={i} className="flex items-center gap-3 rounded-md border p-3 transition-colors hover:bg-muted/50">
+                    <div className="h-full w-1 shrink-0 self-stretch rounded-full" style={{ backgroundColor: flowTypeColor[block.type], minHeight: 32 }} />
+                    <div className="shrink-0 w-28">
+                      <p className="font-mono text-sm font-bold">{block.startTime}–{block.endTime}</p>
+                      <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{block.type.replace("-", " ")}</p>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">{block.activity}</p>
+                      <AgentReasonTooltip reason={block.reason}>
+                        <p className="text-xs text-muted-foreground"><AgentText>{block.reason}</AgentText></p>
+                      </AgentReasonTooltip>
+                      {wi && (
+                        <button
+                          onClick={() => openWorkItem(wi)}
+                          className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer text-left"
+                        >
+                          {wi.type} #{wi.id}: {wi.title} ↗
+                        </button>
+                      )}
+                    </div>
+                    <Badge variant="outline" className="shrink-0 font-mono text-[10px]">{getMinutes(block.startTime, block.endTime)}m</Badge>
+                  </div>
+                )
+              })}
+            </div>
           </CardContent>
         </Card>
 
-        {/* Week Overview */}
+        {/* This Week Overview */}
         <Card className="border-border/70">
           <CardHeader>
-            <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <CardTitle className="text-base">
               This Week
             </CardTitle>
           </CardHeader>
@@ -538,7 +495,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                     </div>
                     {day.focus && (
                       <AgentReasonTooltip reason={day.reason}>
-                        <p className="mt-1 text-xs text-muted-foreground">{day.focus}</p>
+                        <p className="mt-1 text-xs text-muted-foreground"><AgentText>{day.focus}</AgentText></p>
                       </AgentReasonTooltip>
                     )}
                   </div>
@@ -550,11 +507,65 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
         </Card>
       </div>
 
+      {/* Priority List */}
+      <div className="mb-6">
+        {/* Priority List — resolved from ado.json */}
+        <Card className="border-border/70">
+          <CardHeader>
+            <CardTitle className="text-base">
+              Work Item Priorities
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {[
+              { label: "P0 — Must Do", items: p0, color: "var(--chart-5)" },
+              { label: "P1 — Should Do", items: p1, color: "var(--chart-3)" },
+              { label: "P2 — Nice to Do", items: p2, color: "var(--chart-1)" },
+            ].map((group) => (
+              <section key={group.label}>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: group.color }} />
+                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{group.label}</h3>
+                  <Badge variant="outline" className="ml-auto font-mono text-[10px]">{group.items.length}</Badge>
+                </div>
+                {group.items.length > 0 ? (
+                  <ul className="space-y-1">
+                    {group.items.map((ranking) => {
+                      const wi = resolveWorkItem(ranking.workItemId, workItems)
+                      return (
+                        <li key={ranking.workItemId}>
+                          <button
+                            onClick={() => wi && openWorkItem(wi)}
+                            className="flex w-full items-center justify-between rounded-md p-2 hover:bg-muted transition-colors text-left cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate text-sm">{wi?.title ?? `Work Item #${ranking.workItemId}`}</p>
+                              <AgentReasonTooltip reason={ranking.reason}>
+                                <p className="text-xs text-muted-foreground"><AgentText>{ranking.reason}</AgentText></p>
+                              </AgentReasonTooltip>
+                            </div>
+                            <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                              {wi ? `${wi.type} · ${wi.state}` : `#${ranking.workItemId}`}
+                            </span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-muted-foreground pl-5">None</p>
+                )}
+              </section>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Email Actions */}
       {today.emailActions.length > 0 && (
         <Card className="mt-6 border-border/70">
           <CardHeader>
-            <CardTitle className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Email Action Items</CardTitle>
+            <CardTitle className="text-base">Email Action Items</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
@@ -574,6 +585,12 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
           </CardContent>
         </Card>
       )}
+
+      <WorkItemDialog
+        workItem={selectedWorkItem}
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+      />
     </div>
   )
 }

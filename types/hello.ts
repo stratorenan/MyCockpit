@@ -8,6 +8,7 @@ export interface HelloData {
 export interface TodayPlan {
   date: string
   dayOfWeek: string
+  salutation: string
   greeting: string
   agentAnalysis: string
   flowRecommendationReason: string

@@ -119,6 +119,7 @@ export function ThemeSelector() {
     setActivePalette(id)
     localStorage.setItem(STORAGE_KEY, id)
     applyPalette(id)
+    window.dispatchEvent(new CustomEvent("palette-change", { detail: id }))
   }
 
   if (!mounted) return null
