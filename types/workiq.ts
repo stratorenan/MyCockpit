@@ -9,6 +9,7 @@ export interface Meeting {
   startTime: string
   endTime: string
   attendeeCount: number
+  status: "accepted" | "tentative" | "declined" | "none"
   webUrl: string
   joinLink: string | null
 }

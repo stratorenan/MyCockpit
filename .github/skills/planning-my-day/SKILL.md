@@ -44,16 +44,26 @@ Analyze calendar, ADO work items, and emails, then produce a structured daily pl
 ### 1a. Calendar
 
 Use Work IQ (`ask_work_iq`) to fetch:
-- **Today's meetings**: "What are all my meetings today? Include title, start time, end time, number of attendees, and Teams join link."
-- **This week's meetings**: "What are all my meetings for the rest of this week (Monday through Friday)? Include title, start time, end time, and number of attendees."
+- **Today's meetings**: "What are all my meetings today? Include title, start time, end time, number of attendees, my RSVP status (accepted, tentative, or declined), and Teams join link."
+- **This week's meetings**: "What are all my meetings for the rest of this week (Monday through Friday)? Include title, start time, end time, number of attendees, and my RSVP status." — Fetch this EVERY run, not just on the first run of the week. Meeting counts change as new meetings are added/cancelled.
+
+Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"tentative"`, `"declined"`, or `"none"`. If Work IQ doesn't return RSVP status explicitly, infer from context (e.g., "Tentative" label = `"tentative"`, "Busy" = `"accepted"`).
 
 All times MUST be in **Europe/Dublin** timezone (IST = UTC+1 during summer, GMT = UTC+0 during winter).
 
-**CRITICAL — Timezone verification**: Before writing any JSON file, run:
+**CRITICAL — Timezone conversion**: Before writing any meeting times to JSON, run this Python snippet to get the exact Dublin offset and convert ALL times:
 ```bash
-TZ='Europe/Dublin' date '+%Z %:z'
+python3 -c "
+from datetime import datetime, timezone, timedelta
+import zoneinfo
+tz = zoneinfo.ZoneInfo('Europe/Dublin')
+now = datetime.now(tz)
+offset = now.strftime('%z')
+print(f'Dublin is currently {now.tzname()} (UTC{offset[:3]}:{offset[3:]})')
+print(f'Use this offset for all meeting times: {offset}')
+"
 ```
-This tells you the current offset (e.g., `IST +01:00` or `GMT +00:00`). When Work IQ returns meeting times, verify they match the user's Outlook calendar. If Work IQ returns times in UTC, you MUST add the offset. A meeting showing as 17:00 in Outlook MUST appear as 17:00 in the JSON — never as 16:00.
+NEVER guess the offset. NEVER trust raw times from Work IQ without converting. Use the Python `zoneinfo` module to convert any UTC time to Dublin local time. A meeting at 17:00 in Outlook MUST appear as 17:00 in the JSON — never 16:00.
 
 ### 1b. ADO Work Items
 
@@ -61,8 +71,17 @@ Use the ADO MCP tools:
 - `wit_my_work_items` with project `Engineering` to get ALL work items assigned to me
 - Fetch full details for EVERY work item returned using `wit_get_work_items_batch_by_ids` (batch in groups of 50 if needed). Include: title, description (plain text summary, max 500 chars), full description (raw HTML from System.Description — preserve all HTML tags exactly as-is), state, type, iteration path, due date, and any remaining work/effort fields
 - **IMPORTANT**: Every work item you reference in `hello.json` (priorityRanking, suggestedFlow) MUST exist in `ado.json`. If a work item ID appears in the analysis, it MUST be in the raw data file. Fetch ALL items, not just the top N.
+- **Preserve fullDescription**: Before overwriting `ado.json`, read the existing file. For any work item whose state has NOT changed, copy the `fullDescription` field from the previous file instead of re-fetching it. Only re-fetch `fullDescription` for new items or items whose state changed.
+- **Track state changes**: Compare the new work item states against the previous `ado.json`. Record any items that changed state (e.g., "In Progress → Done", "New → In Progress") — these go into `hello.json` as `stateChanges` and `completedToday`.
 
-### 1c. Emails
+### 1c. GitHub PRs
+
+Use the GitHub MCP tools to check for PR review requests:
+- `search_pull_requests` with query `review-requested:@me is:open` to find PRs where your review is requested
+- Also check `search_pull_requests` with query `involves:@me is:open` for PRs you're involved in
+- Add any PRs found to `github.json` and surface review requests as email actions in `hello.json`
+
+### 1d. Emails
 
 Use Work IQ (`ask_work_iq`) to fetch:
 - "What are my unread emails and any emails from the last 3 days that require action? Include sender, subject, and a brief summary of what action is needed."
@@ -179,6 +198,13 @@ Write ONLY the AI analysis to `data/hello.json` using the schema in `references/
 - `priorityRanking` uses `workItemId` — the Summary page looks up details from `ado.json`
 - `suggestedFlow` uses `relatedWorkItemId` — same lookup
 - `conflicts` uses `meetingTitles` (short strings) since meeting IDs aren't stable
+- `meetingRecommendations` is REQUIRED — an array with one entry per meeting today. Each entry has `meetingTitle` (exact title from the calendar), `recommended` (boolean — should the user attend?), and `reason` (why or why not). Use this logic:
+  - **Recommended**: 1:1s, standups, spec reviews, small-group syncs related to active work items, meetings the user organized
+  - **Not recommended**: Large office hours (50+ attendees), tentative meetings with no direct relevance to current sprint work, sessions that overlap with a higher-priority meeting
+  - Every meeting MUST have an entry — no meeting should be left without a recommendation
+- `focusReason` is REQUIRED — a 3-5 sentence deep reasoning paragraph explaining why the #1 priority task is the most important thing to work on today. Connect it to upcoming meetings, deadlines, sprint goals, team dependencies, and career impact. Be specific — reference real meeting names, dates, and people.
+- `stateChanges` is REQUIRED — an array of work items whose state changed since the last run. Each entry: `{ workItemId, title, previousState, newState }`. Compare against the previous `ado.json`. If no previous file exists or no changes, use an empty array.
+- `completedToday` is REQUIRED — an array of work item IDs that moved to "Done" or "Closed" since the last run. The UI shows these as a "Completed Today" celebration section. If none, use an empty array.
 - `emailActions` uses `subject` as the key — the Summary page can match to `workiq.json`
 - `salutation` is REQUIRED — a personalized greeting line based on the time of day. Format: "Hello {firstName}, good {morning/afternoon/evening}! Today is {DayOfWeek, Month Day, Year} and this is what I suggest you do:" — the agent MUST determine morning/afternoon/evening based on the current time when the skill runs. Morning = before 12:00, Afternoon = 12:00-17:00, Evening = after 17:00.
 - `greeting` is REQUIRED — a short, warm personalized headline that greets the user by name and tells them the agent has analyzed their day. Example: "Hello Renan! I've analyzed your agenda and this is what I suggest you do." Keep it to one sentence.

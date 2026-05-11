@@ -1,0 +1,2 @@
+[mcps.servers]
+shadcn = { args = ["shadcn@latest", "mcp"], command = "npx", tools = ["*"], type = "stdio" }

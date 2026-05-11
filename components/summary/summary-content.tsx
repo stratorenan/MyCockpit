@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -27,7 +28,7 @@ import {
   PieChart,
 } from "recharts"
 import type { DataResult } from "@/types/dashboard"
-import type { HelloData, FlowBlock, WeekDay } from "@/types/hello"
+import type { HelloData, FlowBlock, WeekDay, MeetingRecommendation } from "@/types/hello"
 import type { AdoData, WorkItem } from "@/types/ado"
 import type { WorkIQData } from "@/types/workiq"
 
@@ -117,6 +118,38 @@ function AgentText({ children, className }: { children: React.ReactNode; classNa
   )
 }
 
+function FocusReasonCard({ reason }: { reason: string }) {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="w-full rounded-md border border-dashed border-border/60 p-3 text-left transition-colors hover:bg-muted/50 cursor-pointer"
+      >
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1.5">Why this is your #1 priority</p>
+        <div className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+          <Sparkle size={12} weight="fill" className="mr-1.5 inline shrink-0 text-chart-1" style={{ verticalAlign: "middle" }} />
+          <span>{reason}</span>
+        </div>
+      </button>
+
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent side="right" className="sm:max-w-md">
+          <SheetHeader>
+            <SheetTitle>Why this is your #1 priority</SheetTitle>
+            <SheetDescription>Agent reasoning for today&apos;s focus task</SheetDescription>
+          </SheetHeader>
+          <div className="px-4 pb-6">
+            <p className="text-sm leading-relaxed text-muted-foreground"><AgentText>{reason}</AgentText></p>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </>
+  )
+}
+
 export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   if (hello.status === "error") {
     return (
@@ -174,8 +207,29 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   const totalMeetings = flowTypeMap.get("meeting") ?? 0
   const totalHours = Array.from(flowTypeMap.values()).reduce((a, b) => a + b, 0) / 60
 
-  // Safely access schedule (may not exist in legacy data)
-  const schedule = today.schedule ?? []
+  // Get today's meetings from workiq.json
+  const allMeetings = workiq.status === "ok" ? workiq.data.meetings : []
+  const todayMeetings = allMeetings.filter((m) => {
+    const meetingDate = new Date(m.startTime).toISOString().split("T")[0]
+    return meetingDate === today.date
+  })
+
+  // Meeting recommendations and conflicts from hello.json
+  const recommendations = today.meetingRecommendations ?? []
+  const conflicts = today.conflicts ?? []
+
+  function getRecommendation(title: string): MeetingRecommendation | undefined {
+    return recommendations.find((r) => title.includes(r.meetingTitle) || r.meetingTitle.includes(title))
+  }
+
+  function isInConflict(title: string): string | undefined {
+    for (const c of conflicts) {
+      if (c.meetingTitles.some((t) => title.includes(t) || t.includes(title))) {
+        return c.reason
+      }
+    }
+    return undefined
+  }
 
   // Week data — directly from skill output (full Mon–Fri)
   const fullWeek = week
@@ -233,6 +287,9 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
       {/* Charts Row */}
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Confirmed Meetings */}
+        {(() => {
+          const confirmedMeetings = todayMeetings.filter((m) => m.status === "accepted" || m.status === "none")
+          return (
         <Card className="border-border/70">
           <CardHeader className="flex flex-row items-start justify-between">
             <div>
@@ -240,52 +297,73 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               <CardDescription>Your accepted meetings today</CardDescription>
             </div>
             <Badge variant="outline" className="font-mono text-[10px]">
-              {schedule.length} meetings
+              {confirmedMeetings.length} meetings
             </Badge>
           </CardHeader>
           <CardContent>
-            {schedule.length === 0 ? (
+            {confirmedMeetings.length === 0 ? (
               <EmptyMeetings />
             ) : (
               <ul className="space-y-0">
-                {schedule.slice(0, 5).map((meeting, idx, arr) => (
-                  <li key={idx}>
-                    <div className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted">
+                {confirmedMeetings.slice(0, 6).map((meeting, idx, arr) => {
+                  const rec = getRecommendation(meeting.title)
+                  const conflictReason = isInConflict(meeting.title)
+                  return (
+                  <li key={meeting.id}>
+                    <a
+                      href={meeting.joinLink ?? meeting.webUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted"
+                    >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60">
                         <CalendarDots className="size-5 text-muted-foreground" weight="duotone" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">
                           {meeting.title}
-                          {meeting.isRecommended && (
-                            <span className="ml-2 inline-flex align-middle">
-                              <RecommendedBadge reason={meeting.recommendationReason} />
-                            </span>
-                          )}
-                          {meeting.isConflict && (
-                            <AgentReasonTooltip reason={meeting.conflictReason}>
-                              <Badge variant="destructive" className="ml-2 align-middle font-mono text-[10px]">
-                                Conflict
-                              </Badge>
-                            </AgentReasonTooltip>
-                          )}
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          {meeting.attendeeCount ? `${meeting.attendeeCount} attendees` : ""}
-                        </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs text-muted-foreground">
+                            {meeting.attendeeCount} attendees
+                          </span>
+                          {rec?.recommended && (
+                            <Badge variant="secondary" className="gap-1 font-mono text-[10px]">
+                              <Sparkle size={10} weight="fill" className="text-chart-1" />
+                              Recommended
+                            </Badge>
+                          )}
+                          {conflictReason && (
+                            <Badge variant="destructive" className="font-mono text-[10px]">
+                              Conflict
+                            </Badge>
+                          )}
+                        </div>
+                        {rec && (
+                          <p className="mt-0.5 text-[11px] text-muted-foreground">
+                            <AgentText>{rec.reason}</AgentText>
+                          </p>
+                        )}
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-sm text-muted-foreground">{meeting.startTime}</p>
-                        <p className="font-mono text-xs text-muted-foreground">{meeting.endTime}</p>
+                        <p className="font-mono text-sm text-muted-foreground">
+                          {new Date(meeting.startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        </p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {new Date(meeting.endTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        </p>
                       </div>
-                    </div>
+                    </a>
                     {idx < arr.length - 1 && <Separator />}
                   </li>
-                ))}
+                  )
+                })}
               </ul>
             )}
           </CardContent>
         </Card>
+          )
+        })()}
 
         {/* Time Allocation Donut */}
         <Card className="flex flex-col border-border/70">
@@ -353,13 +431,13 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               </CardTitle>
               <CardDescription className="mt-1">Your #1 task for today</CardDescription>
             </div>
-            <RecommendedBadge reason={p0[0]?.reason} />
+            <RecommendedBadge reason={today.priorityRanking[0]?.reason} />
           </CardHeader>
           <CardContent>
-            {p0.length === 0 ? (
+            {today.priorityRanking.length === 0 ? (
               <EmptyWorkItems />
             ) : (() => {
-              const ranking = p0[0]
+              const ranking = today.priorityRanking[0]
               const task = resolveWorkItem(ranking.workItemId, workItems)
               const deepWorkBlock = today.suggestedFlow.find(
                 (b) => b.type === "deep-work" && b.relatedWorkItemId === ranking.workItemId
@@ -371,7 +449,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                     className="block w-full rounded-lg border border-border/60 bg-background/60 p-4 transition-colors hover:bg-muted text-left cursor-pointer"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="destructive" className="font-mono text-[10px]">{ranking.priority}</Badge>
+                      <Badge variant={ranking.priority === "P0" ? "destructive" : "secondary"} className="font-mono text-[10px]">{ranking.priority}</Badge>
                       {task && (
                         <>
                           <Badge variant="outline" className="font-mono text-[10px]">{task.type}</Badge>
@@ -387,9 +465,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                     )}
                   </button>
 
-                  <div className="flex items-start gap-2 rounded-md border border-dashed border-border/60 p-3">
-                    <p className="text-xs text-muted-foreground"><AgentText>{ranking.reason}</AgentText></p>
-                  </div>
+                  <FocusReasonCard reason={today.focusReason ?? ranking.reason} />
 
                   {deepWorkBlock && (
                     <div className="rounded-md border border-border/60 p-3">
@@ -560,6 +636,69 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
           </CardContent>
         </Card>
       </div>
+
+      {/* Completed Today */}
+      {(today.completedToday?.length ?? 0) > 0 && (
+        <Card className="mt-6 border-chart-2/30 bg-chart-2/5">
+          <CardHeader>
+            <CardTitle className="text-base flex items-center gap-2">
+              🎉 Completed Today
+              <Badge variant="secondary" className="font-mono text-[10px]">{today.completedToday.length}</Badge>
+            </CardTitle>
+            <CardDescription>Items that moved to Done since your last plan</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {(today.stateChanges ?? [])
+                .filter((sc) => sc.newState === "Done")
+                .map((sc) => (
+                  <li key={sc.workItemId} className="flex items-center gap-3 rounded-md p-2">
+                    <span className="text-lg">✅</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium line-through decoration-chart-2/50">{sc.title}</p>
+                      <p className="font-mono text-[10px] text-muted-foreground">{sc.previousState} → {sc.newState}</p>
+                    </div>
+                  </li>
+                ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* State Changes (non-Done) */}
+      {(today.stateChanges ?? []).filter((sc) => sc.newState !== "Done").length > 0 && (
+        <Card className="mt-4 border-border/70">
+          <CardHeader>
+            <CardTitle className="text-base">State Changes</CardTitle>
+            <CardDescription>Work items that changed state since last run</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              {(today.stateChanges ?? [])
+                .filter((sc) => sc.newState !== "Done")
+                .map((sc) => {
+                  const wi = resolveWorkItem(sc.workItemId, workItems)
+                  return (
+                    <li key={sc.workItemId}>
+                      <button
+                        onClick={() => wi && openWorkItem(wi)}
+                        className="flex w-full items-center gap-3 rounded-md p-2 hover:bg-muted transition-colors text-left cursor-pointer"
+                      >
+                        <span className="text-lg">🔄</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium">{sc.title}</p>
+                          <p className="font-mono text-[10px] text-muted-foreground">
+                            {sc.previousState} → <span className="text-foreground">{sc.newState}</span>
+                          </p>
+                        </div>
+                      </button>
+                    </li>
+                  )
+                })}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Email Actions */}
       {today.emailActions.length > 0 && (

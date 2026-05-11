@@ -15,8 +15,25 @@ export interface TodayPlan {
   schedule: ScheduleEntry[]
   suggestedFlow: FlowBlock[]
   conflicts: Conflict[]
+  meetingRecommendations: MeetingRecommendation[]
+  focusReason: string
   priorityRanking: PriorityRanking[]
   emailActions: EmailAction[]
+  stateChanges: StateChange[]
+  completedToday: number[]
+}
+
+export interface StateChange {
+  workItemId: number
+  title: string
+  previousState: string
+  newState: string
+}
+
+export interface MeetingRecommendation {
+  meetingTitle: string
+  recommended: boolean
+  reason: string
 }
 
 export interface ScheduleEntry {
