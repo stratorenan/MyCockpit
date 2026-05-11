@@ -1,5 +1,5 @@
 ---
-description: "Refresh MyMSDashboard data files from MCP sources"
+description: "Refresh MyCockpit data files from MCP sources"
 ---
 
 # Refresh Dashboard Data

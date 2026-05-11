@@ -10,29 +10,7 @@
       "greeting": "Hello Renan! I've analyzed your agenda and this is what I suggest you do.",
       "agentAnalysis": "You have **0 meetings**, **3 priority items**, and **1 email action** today. You have **7.8h of deep work** available — a rare full day to push your P0 items forward!",
       "flowRecommendationReason": "5h deep work protects your focus for the overdue P0 items. Meetings are clustered in the afternoon to preserve morning flow.",
-      "schedule": [
-        {
-          "startTime": "16:05",
-          "endTime": "16:30",
-          "title": "Sprint check-in",
-          "status": "busy",
-          "attendeeCount": 10,
-          "isConflict": true,
-          "conflictReason": "Overlaps with GS Design Sync — both start within 30 min of each other",
-          "isRecommended": false
-        },
-        {
-          "startTime": "16:35",
-          "endTime": "17:00",
-          "title": "GS Design Sync",
-          "status": "busy",
-          "attendeeCount": 3,
-          "joinLink": "https://teams.microsoft.com/...",
-          "isConflict": false,
-          "isRecommended": true,
-          "recommendationReason": "Directly related to your P0 landscape view design — bring progress"
-        }
-      ],
+      "focusReason": "The Phase Rollout UX Redesign is your #1 priority because this task is In Progress and tomorrow's GS Design Sync at 16:35 is where you'll present progress to Tracy and Inbar. Getting this to In Review today gives the team 2 days to provide feedback before the sprint closes.",
       "suggestedFlow": [
         {
           "startTime": "09:00",
@@ -59,6 +37,18 @@
           "reason": "Directly related to your active sprint work"
         }
       ],
+      "meetingRecommendations": [
+        {
+          "meetingTitle": "Sprint check-in",
+          "recommended": true,
+          "reason": "Must-attend standup — quick status sync with the team"
+        },
+        {
+          "meetingTitle": "GS Design Sync",
+          "recommended": true,
+          "reason": "Directly related to your P0 landscape view design — bring progress"
+        }
+      ],
       "priorityRanking": [
         { "workItemId": 3590508, "priority": "P0", "reason": "In Progress — present at Tuesday's GS Design Sync" },
         { "workItemId": 3582134, "priority": "P0", "reason": "In Progress — feedback changes needed before share" },
@@ -70,6 +60,14 @@
           "action": "Review MAS compliance status — you're listed as Designer",
           "urgency": "medium",
           "reason": "MAS compliance has a hard deadline this sprint — flagged as medium because it's not due today but needs attention this week"
+        }
+      ],
+      "stateChanges": [
+        {
+          "workItemId": 3590508,
+          "title": "Phase Rollout UX Redesign",
+          "previousState": "To Do",
+          "newState": "In Progress"
         }
       ]
     },

@@ -12,7 +12,6 @@ export interface TodayPlan {
   greeting: string
   agentAnalysis: string
   flowRecommendationReason: string
-  schedule: ScheduleEntry[]
   suggestedFlow: FlowBlock[]
   conflicts: Conflict[]
   meetingRecommendations: MeetingRecommendation[]
@@ -20,7 +19,6 @@ export interface TodayPlan {
   priorityRanking: PriorityRanking[]
   emailActions: EmailAction[]
   stateChanges: StateChange[]
-  completedToday: number[]
 }
 
 export interface StateChange {
@@ -34,19 +32,6 @@ export interface MeetingRecommendation {
   meetingTitle: string
   recommended: boolean
   reason: string
-}
-
-export interface ScheduleEntry {
-  startTime: string
-  endTime: string
-  title: string
-  status: "busy" | "tentative"
-  attendeeCount?: number
-  joinLink?: string
-  isConflict: boolean
-  conflictReason?: string
-  isRecommended: boolean
-  recommendationReason?: string
 }
 
 export interface FlowBlock {
@@ -85,6 +70,6 @@ export interface WeekDay {
   meetingCount: number
   meetingHours: number
   focus: string
-  reason?: string
-  isPast?: boolean
+  reason: string
+  isPast: boolean
 }

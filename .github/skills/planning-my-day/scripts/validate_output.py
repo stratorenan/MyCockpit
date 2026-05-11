@@ -40,11 +40,17 @@ def validate(path):
 
     d = data["data"]
 
+    for field in ("userName", "adoBaseUrl"):
+        if field not in d:
+            errors.append(f"Missing data.{field}")
+
     if "today" not in d:
         errors.append("Missing data.today")
     else:
         today = d["today"]
-        for field in ("date", "dayOfWeek", "greeting", "suggestedFlow", "priorityRanking"):
+        for field in ("date", "dayOfWeek", "greeting", "suggestedFlow", "priorityRanking",
+                      "salutation", "agentAnalysis", "focusReason", "flowRecommendationReason",
+                      "meetingRecommendations", "emailActions", "stateChanges"):
             if field not in today:
                 errors.append(f"Missing data.today.{field}")
 
@@ -69,10 +75,10 @@ def validate(path):
                     if req not in item:
                         errors.append(f"conflicts[{i}] missing '{req}'")
 
-    if "restOfWeek" not in d:
-        errors.append("Missing data.restOfWeek")
-    elif not isinstance(d["restOfWeek"], list):
-        errors.append("data.restOfWeek must be an array")
+    if "week" not in d:
+        errors.append("Missing data.week")
+    elif not isinstance(d["week"], list):
+        errors.append("data.week must be an array")
 
     # Date accuracy validation
     DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -91,19 +97,19 @@ def validate(path):
             except ValueError:
                 errors.append(f"Invalid date format in today.date: {today['date']}")
 
-    if "restOfWeek" in d and isinstance(d["restOfWeek"], list):
-        for i, day in enumerate(d["restOfWeek"]):
+    if "week" in d and isinstance(d["week"], list):
+        for i, day in enumerate(d["week"]):
             if "date" in day and "dayOfWeek" in day:
                 try:
                     day_date = datetime.strptime(day["date"], "%Y-%m-%d").date()
                     expected_day = DAY_NAMES[day_date.weekday()]
                     if day["dayOfWeek"] != expected_day:
                         errors.append(
-                            f"Date mismatch: restOfWeek[{i}].date={day['date']} is a {expected_day}, "
+                            f"Date mismatch: week[{i}].date={day['date']} is a {expected_day}, "
                             f"but dayOfWeek says '{day['dayOfWeek']}'"
                         )
                 except ValueError:
-                    errors.append(f"Invalid date format in restOfWeek[{i}].date: {day['date']}")
+                    errors.append(f"Invalid date format in week[{i}].date: {day['date']}")
 
     if errors:
         for e in errors:
@@ -112,8 +118,8 @@ def validate(path):
 
     flow_count = len(d.get("today", {}).get("suggestedFlow", []))
     priority_count = len(d.get("today", {}).get("priorityRanking", []))
-    week_count = len(d.get("restOfWeek", []))
-    print(f"✓ Valid plan: {flow_count} flow blocks, {priority_count} priorities, {week_count} remaining days")
+    week_count = len(d.get("week", []))
+    print(f"✓ Valid plan: {flow_count} flow blocks, {priority_count} priorities, {week_count} week days")
     print(f"✓ No raw data duplication detected")
     print(f"✓ All dates and day-of-week labels verified correct")
     return 0

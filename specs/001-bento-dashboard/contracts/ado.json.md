@@ -65,6 +65,8 @@
 |-------|------|----------|-------|
 | id | number | No | ADO work item ID |
 | title | string | No | Work item title |
+| description | string | Yes ("") | Plain text summary of the work item (max 500 chars) |
+| fullDescription | string | Yes (null) | Raw HTML from System.Description, rendered in the work item drawer |
 | state | string | No | e.g., "New", "Active", "Resolved", "Closed" |
 | type | string | No | e.g., "Bug", "Task", "User Story", "Feature" |
 | iterationPath | string | No | Full iteration path |

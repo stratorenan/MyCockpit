@@ -15,7 +15,7 @@
   Follow-up TODOs: None
 -->
 
-# MyMSDashboard Constitution
+# MyCockpit Constitution
 
 A personal productivity dashboard that aggregates work context from
 multiple data sources — M365 (via Work IQ), Azure DevOps, and

@@ -638,20 +638,21 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
       </div>
 
       {/* Completed Today */}
-      {(today.completedToday?.length ?? 0) > 0 && (
+      {(() => {
+        const doneItems = (today.stateChanges ?? []).filter((sc) => sc.newState === "Done")
+        if (doneItems.length === 0) return null
+        return (
         <Card className="mt-6 border-chart-2/30 bg-chart-2/5">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               🎉 Completed Today
-              <Badge variant="secondary" className="font-mono text-[10px]">{today.completedToday.length}</Badge>
+              <Badge variant="secondary" className="font-mono text-[10px]">{doneItems.length}</Badge>
             </CardTitle>
             <CardDescription>Items that moved to Done since your last plan</CardDescription>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
-              {(today.stateChanges ?? [])
-                .filter((sc) => sc.newState === "Done")
-                .map((sc) => (
+              {doneItems.map((sc) => (
                   <li key={sc.workItemId} className="flex items-center gap-3 rounded-md p-2">
                     <span className="text-lg">✅</span>
                     <div className="min-w-0 flex-1">
@@ -663,7 +664,8 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             </ul>
           </CardContent>
         </Card>
-      )}
+        )
+      })()}
 
       {/* State Changes (non-Done) */}
       {(today.stateChanges ?? []).filter((sc) => sc.newState !== "Done").length > 0 && (

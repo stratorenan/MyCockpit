@@ -1,4 +1,4 @@
-# MyMSDashboard
+# MyCockpit
 
 A personal productivity dashboard that aggregates your work context from M365, Azure DevOps, and GitHub into a single bento-grid view. Runs locally — your data stays on your machine.
 
@@ -7,7 +7,7 @@ A personal productivity dashboard that aggregates your work context from M365, A
 ```bash
 # 1. Clone the repo
 git clone <repo-url>
-cd MyMSDashboard
+cd MyCockpit
 
 # 2. Install dependencies
 npm install

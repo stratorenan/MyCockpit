@@ -47,7 +47,7 @@ Use Work IQ (`ask_work_iq`) to fetch:
 - **Today's meetings**: "What are all my meetings today? Include title, start time, end time, number of attendees, my RSVP status (accepted, tentative, or declined), and Teams join link."
 - **This week's meetings**: "What are all my meetings for the rest of this week (Monday through Friday)? Include title, start time, end time, number of attendees, and my RSVP status." — Fetch this EVERY run, not just on the first run of the week. Meeting counts change as new meetings are added/cancelled.
 
-Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"tentative"`, `"declined"`, or `"none"`. If Work IQ doesn't return RSVP status explicitly, infer from context (e.g., "Tentative" label = `"tentative"`, "Busy" = `"accepted"`).
+Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"tentative"`, `"declined"`, or `"none"`. If Work IQ doesn't return RSVP status explicitly, infer from context (e.g., "Tentative" label = `"tentative"`, "Busy" = `"accepted"`, "Organizer" = `"accepted"`).
 
 All times MUST be in **Europe/Dublin** timezone (IST = UTC+1 during summer, GMT = UTC+0 during winter).
 
@@ -72,7 +72,7 @@ Use the ADO MCP tools:
 - Fetch full details for EVERY work item returned using `wit_get_work_items_batch_by_ids` (batch in groups of 50 if needed). Include: title, description (plain text summary, max 500 chars), full description (raw HTML from System.Description — preserve all HTML tags exactly as-is), state, type, iteration path, due date, and any remaining work/effort fields
 - **IMPORTANT**: Every work item you reference in `hello.json` (priorityRanking, suggestedFlow) MUST exist in `ado.json`. If a work item ID appears in the analysis, it MUST be in the raw data file. Fetch ALL items, not just the top N.
 - **Preserve fullDescription**: Before overwriting `ado.json`, read the existing file. For any work item whose state has NOT changed, copy the `fullDescription` field from the previous file instead of re-fetching it. Only re-fetch `fullDescription` for new items or items whose state changed.
-- **Track state changes**: Compare the new work item states against the previous `ado.json`. Record any items that changed state (e.g., "In Progress → Done", "New → In Progress") — these go into `hello.json` as `stateChanges` and `completedToday`.
+- **Track state changes**: Compare the new work item states against the previous `ado.json`. Record any items that changed state (e.g., "In Progress → Done", "New → In Progress") — these go into `hello.json` as `stateChanges`.
 
 ### 1c. GitHub PRs
 
@@ -121,15 +121,6 @@ Clean up temp files after: `rm -f /tmp/plan-items.json /tmp/plan-meetings.json`
 ## Step 3 — Build the Plan
 
 Using the script output, build the plan:
-
-### Today's Schedule
-- List all meetings for today as a `schedule` array in the JSON output
-- Each entry MUST include: `startTime`, `endTime`, `title`, `status` ("busy" or "tentative"), `attendeeCount`, `isConflict` (boolean), `isRecommended` (boolean)
-- For each conflict zone from the script, set `isConflict: true` on overlapping meetings
-- For meetings with `isConflict: true`, include a `conflictReason` explaining the overlap (e.g., "Overlaps with Sprint check-in — both start within 30 min")
-- For meetings you recommend attending (based on attendee count, relation to P0 work items, 1:1s, spec reviews), set `isRecommended: true` and include a `recommendationReason` explaining why
-- Only include meetings with `status: "busy"` (accepted) — exclude tentative
-- Optional: include `joinLink` if available
 
 ### Suggested Flow
 Create a time-blocked plan:
@@ -194,7 +185,6 @@ Write ONLY the AI analysis to `data/hello.json` using the schema in `references/
 **Key rules for `hello.json`:**
 - `userName` is REQUIRED — the user's first name (e.g., "Renan"). Derive from the ADO identity or Work IQ profile.
 - `adoBaseUrl` is REQUIRED — the base URL for the user's ADO project (e.g., "https://dev.azure.com/IdentityDivision/Engineering"). Derive from the ADO work item URLs.
-- `schedule` contains all accepted meetings with explicit `isRecommended` and `isConflict` booleans — NO string matching needed
 - `priorityRanking` uses `workItemId` — the Summary page looks up details from `ado.json`
 - `suggestedFlow` uses `relatedWorkItemId` — same lookup
 - `conflicts` uses `meetingTitles` (short strings) since meeting IDs aren't stable
@@ -203,11 +193,18 @@ Write ONLY the AI analysis to `data/hello.json` using the schema in `references/
   - **Not recommended**: Large office hours (50+ attendees), tentative meetings with no direct relevance to current sprint work, sessions that overlap with a higher-priority meeting
   - Every meeting MUST have an entry — no meeting should be left without a recommendation
 - `focusReason` is REQUIRED — a 3-5 sentence deep reasoning paragraph explaining why the #1 priority task is the most important thing to work on today. Connect it to upcoming meetings, deadlines, sprint goals, team dependencies, and career impact. Be specific — reference real meeting names, dates, and people.
-- `stateChanges` is REQUIRED — an array of work items whose state changed since the last run. Each entry: `{ workItemId, title, previousState, newState }`. Compare against the previous `ado.json`. If no previous file exists or no changes, use an empty array.
-- `completedToday` is REQUIRED — an array of work item IDs that moved to "Done" or "Closed" since the last run. The UI shows these as a "Completed Today" celebration section. If none, use an empty array.
+- `stateChanges` is REQUIRED — an array of work items whose state changed since the last run. Each entry: `{ workItemId, title, previousState, newState }`. Compare against the previous `ado.json`. If no previous file exists or no changes, use an empty array. Items that moved to "Done" or "Closed" are displayed in a "Completed Today" celebration section.
 - `emailActions` uses `subject` as the key — the Summary page can match to `workiq.json`
-- `salutation` is REQUIRED — a personalized greeting line based on the time of day. Format: "Hello {firstName}, good {morning/afternoon/evening}! Today is {DayOfWeek, Month Day, Year} and this is what I suggest you do:" — the agent MUST determine morning/afternoon/evening based on the current time when the skill runs. Morning = before 12:00, Afternoon = 12:00-17:00, Evening = after 17:00.
-- `greeting` is REQUIRED — a short, warm personalized headline that greets the user by name and tells them the agent has analyzed their day. Example: "Hello Renan! I've analyzed your agenda and this is what I suggest you do." Keep it to one sentence.
+- `salutation` is REQUIRED — a personalized, natural greeting that feels fresh every time. It should mention the user's first name, acknowledge the time of day (morning/afternoon/evening), and set the tone for the plan. Be creative and vary the phrasing — don't follow a rigid template. Examples:
+  - "Good evening, Renan! Let's make the most of what's left today."
+  - "Hey Renan — quiet Monday afternoon ahead. Here's how I'd play it."
+  - "Morning, Renan! You've got a packed day — let me help you navigate it."
+  - "Happy Friday, Renan! Light calendar today — time to close out the sprint."
+  The agent MUST determine morning/afternoon/evening based on the current time (morning < 12:00, afternoon 12:00–17:00, evening > 17:00).
+- `greeting` is REQUIRED — a one-sentence summary of what the agent did, written in a warm but concise tone. Vary the phrasing each run. Examples:
+  - "I've looked at your calendar, backlog, and inbox — here's the plan."
+  - "Your agenda's been analyzed. Here's what I'd focus on."
+  - "I've crunched the numbers on your meetings and priorities."
 - `agentAnalysis` is REQUIRED — a 1–2 sentence summary of the day with key numbers bolded in the text. Include meeting count, priority items, email actions, and deep work hours. Example: "You have **7 meetings**, **5 priority items**, and **2 email actions** today. You have **5.0h of deep work** available — make the most of it!"
 - `flowRecommendationReason` is REQUIRED — a 1–2 sentence explanation of why the suggested time allocation was chosen (e.g., "5h deep work protects focus for overdue P0 items")
 - `week` is a full Mon–Fri array with `isPast` booleans — NOT just remaining days
@@ -225,7 +222,7 @@ date '+%Y-%m-%d %A'
 Use the output to verify:
 - `today.date` matches the current date
 - `today.dayOfWeek` matches the current day of week
-- Each entry in `restOfWeek` has the correct `dayOfWeek` for its `date` — do NOT guess day names, calculate them from the date
+- Each entry in `week` has the correct `dayOfWeek` for its `date` — do NOT guess day names, calculate them from the date
 - Dates are consecutive workdays (Mon-Fri) starting from the next weekday after today
 
 **Common LLM error**: Agents frequently get day-of-week wrong (e.g., calling May 12 "Monday" when it's actually Tuesday). ALWAYS verify with the `date` command. If today is Sunday, the week starts Monday = tomorrow. If today is Saturday, Monday = day after tomorrow.

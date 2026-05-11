@@ -17,6 +17,7 @@
         "startTime": "2026-05-09T09:00:00.000Z",
         "endTime": "2026-05-09T10:00:00.000Z",
         "attendeeCount": 8,
+        "status": "accepted",
         "webUrl": "https://outlook.office365.com/calendar/item/...",
         "joinLink": "https://teams.microsoft.com/l/meetup-join/..."
       }
@@ -48,6 +49,7 @@
 | startTime | ISO 8601 | No | Event start |
 | endTime | ISO 8601 | No | Event end |
 | attendeeCount | number | No | ≥ 0 |
+| status | string | No | RSVP status: `"accepted"`, `"tentative"`, `"declined"`, or `"none"` |
 | webUrl | URL string | No | Outlook web link |
 | joinLink | URL string | Yes (null) | Teams/Zoom join URL, null if no online meeting |
 

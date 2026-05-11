@@ -13,7 +13,7 @@
 ```bash
 # 1. Clone the repo
 git clone <repo-url>
-cd MyMSDashboard
+cd MyCockpit
 
 # 2. Install dependencies
 npm install
