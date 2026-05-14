@@ -77,6 +77,7 @@ export const REVIEW_STATE_COLORS: Record<ReviewStateBucket, string> = {
 const timeFormatter = new Intl.DateTimeFormat(undefined, {
   hour: "2-digit",
   minute: "2-digit",
+  timeZone: "Europe/Dublin",
 })
 
 const dateTimeFormatter = new Intl.DateTimeFormat(undefined, {
@@ -84,6 +85,7 @@ const dateTimeFormatter = new Intl.DateTimeFormat(undefined, {
   day: "numeric",
   hour: "2-digit",
   minute: "2-digit",
+  timeZone: "Europe/Dublin",
 })
 
 export function chartColor(index: number) {

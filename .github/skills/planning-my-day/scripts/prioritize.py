@@ -9,7 +9,7 @@ Table of Contents:
   - main()                 — CLI entry point
 
 Usage:
-    python3 scripts/prioritize.py --items items.json --meetings meetings.json [--today 2026-05-10]
+    python3 scripts/prioritize.py --ado data/ado.json --meetings meetings.json [--today 2026-05-10]
     python3 scripts/prioritize.py --items items.json --meetings meetings.json --json
 
 Input: JSON files with work items and meetings from ADO/Work IQ.
@@ -129,14 +129,28 @@ def prioritize_items(items, today_str=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Prioritize work items and detect conflicts")
-    parser.add_argument("--items", required=True, help="JSON file with work items array")
+    parser.add_argument("--items", default=None, help="JSON file with work items array (legacy, prefer --ado)")
+    parser.add_argument("--ado", default=None, help="Path to data/ado.json — reads work items directly")
     parser.add_argument("--meetings", required=True, help="JSON file with meetings array")
     parser.add_argument("--today", default=None, help="Today's date YYYY-MM-DD (default: today)")
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     args = parser.parse_args()
 
-    with open(args.items) as f:
-        items = json.load(f)
+    # Load work items from --ado (preferred) or --items (legacy)
+    if args.ado:
+        with open(args.ado) as f:
+            ado_data = json.load(f)
+        items = [{"id": wi["id"], "title": wi["title"], "state": wi["state"],
+                  "type": wi["type"], "iterationPath": wi["iterationPath"],
+                  "dueDate": wi.get("dueDate")}
+                 for wi in ado_data.get("data", {}).get("workItems", [])]
+    elif args.items:
+        with open(args.items) as f:
+            items = json.load(f)
+    else:
+        print("Error: provide either --ado or --items", file=sys.stderr)
+        sys.exit(1)
+
     with open(args.meetings) as f:
         meetings = json.load(f)
 

@@ -46,24 +46,27 @@ Analyze calendar, ADO work items, and emails, then produce a structured daily pl
 Use Work IQ (`ask_work_iq`) to fetch:
 - **Today's meetings**: "What are all my meetings today? Include title, start time, end time, number of attendees, my RSVP status (accepted, tentative, or declined), and Teams join link."
 - **This week's meetings**: "What are all my meetings for the rest of this week (Monday through Friday)? Include title, start time, end time, number of attendees, and my RSVP status." — Fetch this EVERY run, not just on the first run of the week. Meeting counts change as new meetings are added/cancelled.
+- **Yesterday context**: "What meetings did I attend yesterday? Just the titles and times." — Use this to inform `focusReason` with continuity (e.g., "You presented X at yesterday's sync, now iterate on the feedback"). If today is Monday, ask about Friday instead.
 
-Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"tentative"`, `"declined"`, or `"none"`. If Work IQ doesn't return RSVP status explicitly, infer from context (e.g., "Tentative" label = `"tentative"`, "Busy" = `"accepted"`, "Organizer" = `"accepted"`).
+Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"tentative"`, `"declined"`, or `"none"`. Work IQ returns RSVP status in inconsistent formats across calls. Normalize using this mapping:
 
-All times MUST be in **Europe/Dublin** timezone (IST = UTC+1 during summer, GMT = UTC+0 during winter).
+| Work IQ returns | Map to |
+|----------------|--------|
+| Accepted, Busy, Attended | `"accepted"` |
+| Organizer | `"accepted"` |
+| Tentative | `"tentative"` |
+| Declined | `"declined"` |
+| Not responded, Not specified, Not yet RSVP'd, none, (empty) | `"none"` |
 
-**CRITICAL — Timezone conversion**: Before writing any meeting times to JSON, run this Python snippet to get the exact Dublin offset and convert ALL times:
-```bash
-python3 -c "
-from datetime import datetime, timezone, timedelta
-import zoneinfo
-tz = zoneinfo.ZoneInfo('Europe/Dublin')
-now = datetime.now(tz)
-offset = now.strftime('%z')
-print(f'Dublin is currently {now.tzname()} (UTC{offset[:3]}:{offset[3:]})')
-print(f'Use this offset for all meeting times: {offset}')
-"
-```
-NEVER guess the offset. NEVER trust raw times from Work IQ without converting. Use the Python `zoneinfo` module to convert any UTC time to Dublin local time. A meeting at 17:00 in Outlook MUST appear as 17:00 in the JSON — never 16:00.
+All times MUST be stored as **UTC with `Z` suffix** in `workiq.json`. The UI automatically converts to Europe/Dublin for display.
+
+**Why UTC?** Work IQ returns UTC times. Storing them as-is with `Z` eliminates timezone conversion errors. The UI formatters already have `timeZone: "Europe/Dublin"` set, so `14:35:00Z` automatically displays as `15:35` in Dublin (IST, UTC+1 in summer).
+
+**Rules:**
+- Store meeting times exactly as Work IQ returns them, with `Z` suffix: `"2026-05-13T14:35:00Z"`
+- Do NOT add timezone offsets like `+01:00` — this has caused repeated bugs where times display 1 hour behind
+- The UI handles the Dublin conversion — you don't need to convert anything
+- **Verify:** After writing `workiq.json`, spot-check one meeting: the stored UTC hour + 1 (summer) or + 0 (winter) should match the Outlook time
 
 ### 1b. ADO Work Items
 
@@ -86,6 +89,13 @@ Use the GitHub MCP tools to check for PR review requests:
 Use Work IQ (`ask_work_iq`) to fetch:
 - "What are my unread emails and any emails from the last 3 days that require action? Include sender, subject, and a brief summary of what action is needed."
 
+### 1e. Teams Messages
+
+Use Work IQ (`ask_work_iq`) to fetch:
+- "What are my Teams chat messages from yesterday in chats that are marked as Priority or Favorites? Include the chat name, sender, message preview, and timestamp."
+
+Surface any actionable messages (direct asks, approvals, questions waiting for your reply) as `emailActions` in `hello.json` with `urgency` based on how time-sensitive they are. Mark the source clearly in the `action` field (e.g., "Teams: Joel asked about the break-glass timeline in your 1:1 chat").
+
 ## Step 2 — Prioritize and Detect Conflicts
 
 **First, update the raw data files** so the dashboard has fresh data:
@@ -97,11 +107,11 @@ Each file MUST include a `fetchedAt` ISO timestamp.
 
 **Then run the prioritization script:**
 
-Save the gathered meetings and work items as temporary JSON files, then run:
+Save today's meetings as a temporary JSON file, then run the script pointing at `data/ado.json` directly (no need to create a temp items file):
 
 ```bash
 python3 .github/skills/planning-my-day/scripts/prioritize.py \
-  --items /tmp/plan-items.json \
+  --ado data/ado.json \
   --meetings /tmp/plan-meetings.json \
   --today "$(date +%Y-%m-%d)" \
   --json
@@ -116,7 +126,7 @@ The script handles deterministically:
   - 🟢 P2: New/To Do in current sprint
   - ⚪ P3: Everything else
 
-Clean up temp files after: `rm -f /tmp/plan-items.json /tmp/plan-meetings.json`
+Clean up temp files after: `rm -f /tmp/plan-meetings.json`
 
 ## Step 3 — Build the Plan
 
@@ -125,7 +135,7 @@ Using the script output, build the plan:
 ### Suggested Flow
 Create a time-blocked plan:
 - Map P0 work items to the longest deep work blocks
-- Allocate 1 hour for email triage
+- Allocate exactly 1 hour for admin work (email triage, Slack, Teams messages, approvals) — this is a fixed daily block, never shorter
 - Note which meetings are optional (office hours) vs must-attend (standups, 1:1s, spec reviews)
 - Include natural deadlines if a meeting later relates to a work item (e.g., "get review-ready before the 19:00 spec review")
 
@@ -141,11 +151,16 @@ Extract actionable items: approval requests, review requests, meeting follow-ups
 Each email action MUST include a `reason` explaining why the agent flagged it at that urgency level (e.g., "Has a hard deadline this sprint" or "Direct ask from your manager").
 
 ### Full Week Overview
-Produce a `week` array (NOT `restOfWeek`) covering **Monday through Friday** of the current week:
-- For **past days** (before today): include `isPast: true`, meeting count and hours from Work IQ historical data
+Produce a `week` array (NOT `restOfWeek`) covering **all 5 weekdays Monday through Friday** of the current week — the array MUST always have exactly 5 entries:
+- For **past days** (before today, not including today): include `isPast: true`, meeting count and hours from Work IQ historical data
 - For **today**: include `isPast: false` with today's meeting data
 - For **future days**: include `isPast: false` with upcoming meeting data
 - Each entry: `date`, `dayOfWeek`, `meetingCount`, `meetingHours`, `focus` (one-line summary), `reason` (why the agent suggests this focus), `isPast` (boolean)
+
+**Example:** If today is Wednesday May 14, the array is:
+```
+[Mon May 12 (isPast:true), Tue May 13 (isPast:true), Wed May 14 (isPast:false), Thu May 15 (isPast:false), Fri May 16 (isPast:false)]
+```
 
 ## Step 4 — Output and Verify
 
@@ -324,7 +339,7 @@ No meetings today! 🎉
 
 ## Important Rules
 
-- Always display times in **Europe/Dublin** timezone — verify with `TZ='Europe/Dublin' date '+%Z %:z'` before writing JSON. Meeting times MUST match what Outlook shows. If Work IQ returns UTC times, add the Dublin offset.
+- **Store all meeting times as UTC with `Z` suffix** — Do NOT use `+01:00`. Work IQ returns UTC, the UI converts to Dublin. Example: `"2026-05-13T14:35:00Z"` displays as `15:35` in Dublin (summer). This eliminates the recurring 1-hour-off bug.
 - Do NOT ask for confirmation between steps — gather all data and produce the full plan in one go
 - Be opinionated about priorities — tell me what to focus on and why, don't just list things
 - If it's a weekend, plan for Monday

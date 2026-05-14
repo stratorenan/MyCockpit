@@ -45,6 +45,7 @@ export function TodaysFocus({ workiqResult, adoResult, focusEmails }: TodaysFocu
     name: new Date(m.startTime).toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
+      timeZone: "Europe/Dublin",
     }),
     attendees: m.attendeeCount,
     title: m.title,

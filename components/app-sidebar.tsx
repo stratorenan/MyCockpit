@@ -24,8 +24,6 @@ import {
 import {
   House,
   CalendarDots,
-  GitPullRequest,
-  Envelope,
   Kanban,
   GithubLogo,
   Gear,
@@ -37,8 +35,6 @@ const navMain = [
   { title: "Summary", icon: Sparkle, href: "/summary" },
   { title: "Meetings", icon: CalendarDots, href: "#meetings" },
   { title: "Work Items", icon: Kanban, href: "#workitems" },
-  { title: "Pull Requests", icon: GitPullRequest, href: "#prs" },
-  { title: "Emails", icon: Envelope, href: "#emails" },
   { title: "GitHub", icon: GithubLogo, href: "#github" },
 ]
 
@@ -56,7 +52,7 @@ export function AppSidebar() {
                   <Kanban className="size-4" weight="bold" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">MyMSDashboard</span>
+                  <span className="truncate font-semibold">MyCockpit</span>
                   <span className="truncate text-xs text-muted-foreground">
                     Personal workspace
                   </span>

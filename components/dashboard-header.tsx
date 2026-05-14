@@ -20,6 +20,7 @@ export function DashboardHeader({
     ? new Date(fetchedAt).toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
+        timeZone: "Europe/Dublin",
       })
     : null
 

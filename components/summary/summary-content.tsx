@@ -347,10 +347,10 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="font-mono text-sm text-muted-foreground">
-                          {new Date(meeting.startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                          {new Date(meeting.startTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin" })}
                         </p>
                         <p className="font-mono text-xs text-muted-foreground">
-                          {new Date(meeting.endTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                          {new Date(meeting.endTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Dublin" })}
                         </p>
                       </div>
                     </a>
