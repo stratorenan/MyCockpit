@@ -7,38 +7,49 @@ import type { GitHubData } from "@/types/github"
 import type { HelloData } from "@/types/hello"
 
 const DATA_DIR = join(process.cwd(), "data")
+const SAMPLES_DIR = join(DATA_DIR, "samples")
+
+async function tryReadFile(filepath: string): Promise<string> {
+  return readFile(filepath, "utf-8")
+}
 
 async function readDataFile<T>(filename: string): Promise<DataResult<T>> {
-  const filepath = join(DATA_DIR, filename)
-  try {
-    const raw = await readFile(filepath, "utf-8")
-    const parsed = JSON.parse(raw) as DataFile<T>
-    return {
-      status: "ok",
-      data: parsed.data,
-      fetchedAt: parsed.fetchedAt,
-    }
-  } catch (err) {
-    if (
-      err instanceof Error &&
-      "code" in err &&
-      (err as NodeJS.ErrnoException).code === "ENOENT"
-    ) {
+  const primaryPath = join(DATA_DIR, filename)
+  const samplePath = join(SAMPLES_DIR, filename)
+
+  for (const filepath of [primaryPath, samplePath]) {
+    try {
+      const raw = await tryReadFile(filepath)
+      const parsed = JSON.parse(raw) as DataFile<T>
+      return {
+        status: "ok",
+        data: parsed.data,
+        fetchedAt: parsed.fetchedAt,
+      }
+    } catch (err) {
+      if (
+        err instanceof Error &&
+        "code" in err &&
+        (err as NodeJS.ErrnoException).code === "ENOENT"
+      ) {
+        continue // try next path
+      }
+      if (err instanceof SyntaxError) {
+        return {
+          status: "error",
+          message: "Data file is corrupted. Delete it and re-run the refresh agent.",
+        }
+      }
       return {
         status: "error",
-        message: "Run the refresh agent to load data.",
+        message: "Failed to read data file.",
       }
     }
-    if (err instanceof SyntaxError) {
-      return {
-        status: "error",
-        message: "Data file is corrupted. Delete it and re-run the refresh agent.",
-      }
-    }
-    return {
-      status: "error",
-      message: "Failed to read data file.",
-    }
+  }
+
+  return {
+    status: "error",
+    message: "Run the refresh agent to load data.",
   }
 }
 

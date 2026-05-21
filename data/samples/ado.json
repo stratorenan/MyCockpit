@@ -1,0 +1,157 @@
+{
+  "fetchedAt": "2026-01-15T09:00:00.000Z",
+  "data": {
+    "workItems": [
+      {
+        "id": 1001,
+        "title": "Search results page redesign",
+        "description": "Redesign the search results page with improved filtering, pagination, and result card layout. Align with the new design system tokens.",
+        "fullDescription": null,
+        "state": "In Progress",
+        "type": "Product Backlog Item",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1001"
+      },
+      {
+        "id": 1002,
+        "title": "User profile settings page",
+        "description": "Build the user profile settings page with avatar upload, display name editing, notification preferences, and theme selection.",
+        "fullDescription": null,
+        "state": "In Progress",
+        "type": "Product Backlog Item",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1002"
+      },
+      {
+        "id": 1003,
+        "title": "Dashboard accessibility fixes — WCAG AA",
+        "description": "Fix 3 accessibility issues flagged in the January audit: (1) missing aria-labels on icon buttons, (2) insufficient color contrast on muted text, (3) keyboard trap in the date picker.",
+        "fullDescription": null,
+        "state": "To Do",
+        "type": "Task",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": "2026-01-31",
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1003"
+      },
+      {
+        "id": 1004,
+        "title": "Onboarding flow v2 — review feedback",
+        "description": "Address PM feedback on the onboarding flow v2: simplify the org setup step, add a skip option for optional integrations, and add progress indicator.",
+        "fullDescription": null,
+        "state": "In Review",
+        "type": "Product Backlog Item",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1004"
+      },
+      {
+        "id": 1005,
+        "title": "Navigation redesign — sidebar v2",
+        "description": "Implement the new collapsible sidebar navigation with section grouping, quick-access pins, and responsive behavior for tablet breakpoints.",
+        "fullDescription": null,
+        "state": "In Progress",
+        "type": "Feature",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1005"
+      },
+      {
+        "id": 1006,
+        "title": "Dark mode support",
+        "description": "Add dark mode theme using CSS custom properties. Ensure all components respect the theme toggle and persist preference in localStorage.",
+        "fullDescription": null,
+        "state": "To Do",
+        "type": "Task",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 4",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1006"
+      },
+      {
+        "id": 1007,
+        "title": "Mobile responsive layouts",
+        "description": "Ensure all dashboard pages work on mobile viewports (320px–768px). Priority: home dashboard, search results, and settings.",
+        "fullDescription": null,
+        "state": "New",
+        "type": "Feature",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 4",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1007"
+      },
+      {
+        "id": 1008,
+        "title": "Onboarding flow redesign",
+        "description": "Complete redesign of the onboarding flow with step-by-step wizard, progress tracking, and contextual help tooltips.",
+        "fullDescription": null,
+        "state": "Done",
+        "type": "Product Backlog Item",
+        "iterationPath": "ProductEngineering\\CY26\\CY26H1\\CY26Q1\\Sprint 3",
+        "dueDate": null,
+        "assignedTo": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_workitems/edit/1008"
+      }
+    ],
+    "reviewPullRequests": [
+      {
+        "id": 542,
+        "title": "feat: add keyboard navigation to sidebar",
+        "author": "Jordan Lee",
+        "repositoryName": "contoso-web",
+        "status": "active",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_git/contoso-web/pullrequest/542"
+      },
+      {
+        "id": 539,
+        "title": "fix: color contrast on muted labels",
+        "author": "Sam Chen",
+        "repositoryName": "contoso-web",
+        "status": "active",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_git/contoso-web/pullrequest/539"
+      }
+    ],
+    "createdPullRequests": [
+      {
+        "id": 545,
+        "title": "feat: search results page — filter panel + pagination",
+        "author": "Alex Rivera",
+        "repositoryName": "contoso-web",
+        "status": "active",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_git/contoso-web/pullrequest/545"
+      }
+    ],
+    "pipelineRuns": [
+      {
+        "id": 8901,
+        "pipelineName": "contoso-web CI",
+        "status": "succeeded",
+        "duration": "3m 42s",
+        "triggeredBy": "Alex Rivera",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_build/results?buildId=8901"
+      },
+      {
+        "id": 8899,
+        "pipelineName": "contoso-web CI",
+        "status": "failed",
+        "duration": "1m 15s",
+        "triggeredBy": "Jordan Lee",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_build/results?buildId=8899"
+      },
+      {
+        "id": 8895,
+        "pipelineName": "contoso-design-system CI",
+        "status": "succeeded",
+        "duration": "2m 08s",
+        "triggeredBy": "Sam Chen",
+        "webUrl": "https://dev.azure.com/Contoso/ProductEngineering/_build/results?buildId=8895"
+      }
+    ]
+  }
+}

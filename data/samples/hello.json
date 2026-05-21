@@ -1,0 +1,146 @@
+{
+  "fetchedAt": "2026-01-15T09:00:00.000Z",
+  "data": {
+    "userName": "Alex",
+    "adoBaseUrl": "https://dev.azure.com/Contoso/ProductEngineering",
+    "today": {
+      "date": "2026-01-15",
+      "dayOfWeek": "Thursday",
+      "salutation": "Good morning, Alex! You shipped the onboarding redesign yesterday — great momentum.",
+      "greeting": "Here's your day at a glance. Three focus blocks and a light meeting load.",
+      "agentAnalysis": "You have **4 meetings** today (2 must-attend), **3 P0 items**, and **1 email action**. With 4.5h of deep work available, focus on the **Search results page** redesign before the Design Review at 14:00.",
+      "flowRecommendationReason": "Morning is meeting-free — use it for your P0 design work. Meetings cluster in the afternoon, so front-load deep work.",
+      "focusReason": "The Search results page redesign (WI-1001) is your #1 priority — it's In Progress and the Design Review today at 14:00 is where you'll present your progress to the team. Having a polished iteration ready will unblock the front-end team next week.",
+      "suggestedFlow": [
+        {
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "activity": "Email triage + PR reviews",
+          "type": "admin",
+          "reason": "Clear the 2 pending PR reviews before deep work."
+        },
+        {
+          "startTime": "09:30",
+          "endTime": "12:00",
+          "activity": "Search results page redesign",
+          "type": "deep-work",
+          "relatedWorkItemId": 1001,
+          "reason": "P0 — polish the layout before the 14:00 Design Review."
+        },
+        {
+          "startTime": "12:00",
+          "endTime": "13:00",
+          "activity": "Lunch",
+          "type": "break",
+          "reason": "Recharge before afternoon meetings."
+        },
+        {
+          "startTime": "13:00",
+          "endTime": "13:30",
+          "activity": "Standup",
+          "type": "meeting",
+          "reason": "Daily sync — share search page progress."
+        },
+        {
+          "startTime": "13:30",
+          "endTime": "14:00",
+          "activity": "Prep Design Review deck",
+          "type": "admin",
+          "reason": "Finalize screenshots and talking points for the review."
+        },
+        {
+          "startTime": "14:00",
+          "endTime": "15:00",
+          "activity": "Design Review",
+          "type": "meeting",
+          "reason": "Must-attend — present search results page iteration."
+        },
+        {
+          "startTime": "15:00",
+          "endTime": "16:30",
+          "activity": "Dashboard accessibility fixes",
+          "type": "deep-work",
+          "relatedWorkItemId": 1003,
+          "reason": "P1 — address the 3 WCAG issues flagged in last week's audit."
+        },
+        {
+          "startTime": "16:30",
+          "endTime": "17:00",
+          "activity": "Sprint Retro",
+          "type": "meeting",
+          "reason": "End-of-sprint retrospective. Bring the velocity chart."
+        }
+      ],
+      "conflicts": [
+        {
+          "startTime": "16:30",
+          "endTime": "17:30",
+          "meetingTitles": ["Sprint Retro", "Platform Office Hours"],
+          "recommendation": "Attend Sprint Retro, skip Platform Office Hours.",
+          "reason": "Retro is must-attend. Office Hours recording will be shared."
+        }
+      ],
+      "meetingRecommendations": [
+        {
+          "meetingTitle": "Standup",
+          "recommended": true,
+          "reason": "Daily sync — quick 15 min status update."
+        },
+        {
+          "meetingTitle": "Design Review",
+          "recommended": true,
+          "reason": "Must-attend — you're presenting the search results redesign."
+        },
+        {
+          "meetingTitle": "Sprint Retro",
+          "recommended": true,
+          "reason": "End-of-sprint ceremony. Attend and leave on time."
+        },
+        {
+          "meetingTitle": "Platform Office Hours",
+          "recommended": false,
+          "reason": "120 attendees, optional. Recording will be shared."
+        }
+      ],
+      "priorityRanking": [
+        { "workItemId": 1001, "priority": "P0", "reason": "In Progress — Search results page redesign. Present at today's Design Review." },
+        { "workItemId": 1002, "priority": "P0", "reason": "In Progress — User profile settings. Blocked on API — follow up with backend team." },
+        { "workItemId": 1005, "priority": "P0", "reason": "In Progress — Navigation redesign. Core UX improvement." },
+        { "workItemId": 1003, "priority": "P1", "reason": "To Do — Dashboard accessibility. 3 WCAG issues from last audit." },
+        { "workItemId": 1004, "priority": "P1", "reason": "In Review — Onboarding flow v2. Waiting for PM feedback." },
+        { "workItemId": 1006, "priority": "P2", "reason": "To Do — Dark mode support. Nice-to-have for next sprint." },
+        { "workItemId": 1007, "priority": "P2", "reason": "New — Mobile responsive layouts. Scoping needed." },
+        { "workItemId": 1008, "priority": "P3", "reason": "Done — Onboarding redesign shipped yesterday! 🎉" }
+      ],
+      "emailActions": [
+        {
+          "subject": "Accessibility audit results — 3 issues flagged",
+          "action": "Review the 3 WCAG AA issues in the dashboard and create fix tasks before sprint closes Friday.",
+          "urgency": "high",
+          "reason": "Compliance deadline is end of month. Issues are straightforward to fix."
+        },
+        {
+          "subject": "Design system tokens update",
+          "action": "Review the new color token proposals in the shared Figma file and leave comments by Monday.",
+          "urgency": "medium",
+          "reason": "Team vote on new tokens happens Tuesday. Your input shapes the outcome."
+        }
+      ],
+      "stateChanges": [
+        {
+          "workItemId": 1008,
+          "title": "Onboarding flow redesign",
+          "previousState": "In Progress",
+          "newState": "Done"
+        }
+      ]
+    },
+    "week": [
+      { "date": "2026-01-12", "dayOfWeek": "Monday", "meetingCount": 6, "meetingHours": 4.0, "focus": "Sprint planning + backlog grooming", "reason": "Sprint ceremony day — limited deep work.", "isPast": true },
+      { "date": "2026-01-13", "dayOfWeek": "Tuesday", "meetingCount": 3, "meetingHours": 2.5, "focus": "Design Sync + onboarding final polish", "reason": "Shipped onboarding redesign after Design Sync feedback.", "isPast": true },
+      { "date": "2026-01-14", "dayOfWeek": "Wednesday", "meetingCount": 8, "meetingHours": 5.0, "focus": "1:1 with manager + accessibility audit review", "reason": "Heaviest meeting day. Audit results arrived — 3 issues to fix.", "isPast": true },
+      { "date": "2026-01-15", "dayOfWeek": "Thursday", "meetingCount": 4, "meetingHours": 2.5, "focus": "Design Review + search results page", "reason": "Key presentation day. 4.5h deep work available.", "isPast": false },
+      { "date": "2026-01-16", "dayOfWeek": "Friday", "meetingCount": 1, "meetingHours": 0.5, "focus": "Sprint closeout + accessibility fixes", "reason": "Near meeting-free — ideal for wrapping up sprint deliverables.", "isPast": false }
+    ]
+  }
+}

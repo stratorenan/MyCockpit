@@ -1,0 +1,99 @@
+{
+  "fetchedAt": "2026-01-15T09:00:00.000Z",
+  "data": {
+    "meetings": [
+      {
+        "id": "mock-standup",
+        "title": "Standup",
+        "startTime": "2026-01-15T13:00:00Z",
+        "endTime": "2026-01-15T13:15:00Z",
+        "attendeeCount": 8,
+        "status": "accepted",
+        "webUrl": "https://outlook.office365.com/calendar/item/mock-standup",
+        "joinLink": "https://teams.microsoft.com/l/meetup-join/mock-standup"
+      },
+      {
+        "id": "mock-design-review",
+        "title": "Design Review",
+        "startTime": "2026-01-15T14:00:00Z",
+        "endTime": "2026-01-15T15:00:00Z",
+        "attendeeCount": 12,
+        "status": "accepted",
+        "webUrl": "https://outlook.office365.com/calendar/item/mock-design-review",
+        "joinLink": "https://teams.microsoft.com/l/meetup-join/mock-design-review"
+      },
+      {
+        "id": "mock-retro",
+        "title": "Sprint Retro",
+        "startTime": "2026-01-15T16:30:00Z",
+        "endTime": "2026-01-15T17:00:00Z",
+        "attendeeCount": 10,
+        "status": "accepted",
+        "webUrl": "https://outlook.office365.com/calendar/item/mock-retro",
+        "joinLink": null
+      },
+      {
+        "id": "mock-office-hours",
+        "title": "Platform Office Hours",
+        "startTime": "2026-01-15T16:30:00Z",
+        "endTime": "2026-01-15T17:30:00Z",
+        "attendeeCount": 120,
+        "status": "none",
+        "webUrl": "https://outlook.office365.com/calendar/item/mock-office-hours",
+        "joinLink": null
+      }
+    ],
+    "emails": [
+      {
+        "id": "mock-email-1",
+        "senderName": "Jordan Lee",
+        "subject": "Accessibility audit results — 3 issues flagged",
+        "bodyPreview": "Hi Alex, the automated accessibility scan completed for the dashboard. We found 3 WCAG AA violations that need attention before the compliance deadline.",
+        "receivedAt": "2026-01-15T08:30:00Z",
+        "isRead": false,
+        "isImportant": true,
+        "webUrl": "https://outlook.office365.com/owa/?ItemID=mock-email-1"
+      },
+      {
+        "id": "mock-email-2",
+        "senderName": "Sam Chen",
+        "subject": "Design system tokens update — review needed",
+        "bodyPreview": "Team, I've pushed the updated color token proposals to the shared Figma file. Please review and leave comments by Monday so we can vote Tuesday.",
+        "receivedAt": "2026-01-15T07:45:00Z",
+        "isRead": false,
+        "isImportant": false,
+        "webUrl": "https://outlook.office365.com/owa/?ItemID=mock-email-2"
+      },
+      {
+        "id": "mock-email-3",
+        "senderName": "Morgan Park",
+        "subject": "RE: Search results page — API response shape",
+        "bodyPreview": "Alex, the backend team confirmed the new API response shape for search results. The pagination fields are included as discussed. Let me know if you need anything else.",
+        "receivedAt": "2026-01-14T16:20:00Z",
+        "isRead": true,
+        "isImportant": false,
+        "webUrl": "https://outlook.office365.com/owa/?ItemID=mock-email-3"
+      },
+      {
+        "id": "mock-email-4",
+        "senderName": "Taylor Kim",
+        "subject": "Sprint velocity report — Jan W2",
+        "bodyPreview": "Hi team, here's the velocity report for Week 2. We completed 23 story points, which is above our rolling average of 19. Great work on the onboarding redesign.",
+        "receivedAt": "2026-01-14T14:00:00Z",
+        "isRead": true,
+        "isImportant": false,
+        "webUrl": "https://outlook.office365.com/owa/?ItemID=mock-email-4"
+      },
+      {
+        "id": "mock-email-5",
+        "senderName": "Riley Johnson",
+        "subject": "FYI: New component library version 4.2",
+        "bodyPreview": "Version 4.2 of the component library is now available. Key changes: improved Button focus states, new Tooltip positioning logic, and DatePicker locale support.",
+        "receivedAt": "2026-01-14T10:15:00Z",
+        "isRead": true,
+        "isImportant": false,
+        "webUrl": "https://outlook.office365.com/owa/?ItemID=mock-email-5"
+      }
+    ]
+  }
+}

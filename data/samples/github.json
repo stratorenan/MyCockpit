@@ -1,0 +1,62 @@
+{
+  "fetchedAt": "2026-01-15T09:00:00.000Z",
+  "data": {
+    "pullRequests": [
+      {
+        "number": 87,
+        "title": "feat: add bento grid layout to dashboard",
+        "repository": "contoso/dashboard",
+        "status": "open",
+        "reviewState": "approved",
+        "webUrl": "https://github.com/contoso/dashboard/pull/87"
+      },
+      {
+        "number": 23,
+        "title": "fix: sidebar collapse animation on Safari",
+        "repository": "contoso/component-lib",
+        "status": "open",
+        "reviewState": "pending",
+        "webUrl": "https://github.com/contoso/component-lib/pull/23"
+      }
+    ],
+    "workflowRuns": [
+      {
+        "id": 12001,
+        "workflowName": "CI / Build & Test",
+        "prTitle": "fix: sidebar collapse animation on Safari",
+        "conclusion": "failure",
+        "webUrl": "https://github.com/contoso/component-lib/actions/runs/12001"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "a3f7c21",
+        "message": "feat: search result card component with hover state",
+        "repository": "contoso/dashboard",
+        "authoredAt": "2026-01-15T08:12:00Z",
+        "webUrl": "https://github.com/contoso/dashboard/commit/a3f7c21"
+      },
+      {
+        "sha": "e9b4d08",
+        "message": "refactor: extract FilterPanel into standalone component",
+        "repository": "contoso/dashboard",
+        "authoredAt": "2026-01-14T17:45:00Z",
+        "webUrl": "https://github.com/contoso/dashboard/commit/e9b4d08"
+      },
+      {
+        "sha": "1c8a93f",
+        "message": "fix: keyboard focus ring on Button component",
+        "repository": "contoso/component-lib",
+        "authoredAt": "2026-01-14T11:30:00Z",
+        "webUrl": "https://github.com/contoso/component-lib/commit/1c8a93f"
+      },
+      {
+        "sha": "7f2b6e4",
+        "message": "docs: update README with new setup instructions",
+        "repository": "contoso/dashboard",
+        "authoredAt": "2026-01-13T16:00:00Z",
+        "webUrl": "https://github.com/contoso/dashboard/commit/7f2b6e4"
+      }
+    ]
+  }
+}

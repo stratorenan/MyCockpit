@@ -12,23 +12,26 @@ cd MyCockpit
 # 2. Install dependencies
 npm install
 
-# 3. Configure your identity
-cp .env.example .env.local
-# Edit .env.local with your values:
-#   ADO_ORGANIZATION=IdentityDivision
-#   ADO_PROJECT=Engineering
-#   GITHUB_USERNAME=your_github_username
+# 3. Start the dashboard (works immediately with sample data!)
+npm run dev
 
-# 4. Refresh dashboard data
+# 4. Open http://localhost:3000
+```
+
+The dashboard ships with **sample data** so it works out of the box. To connect your own data:
+
+```bash
+# Configure your identity
+cp .env.example .env.local
+# Edit .env.local with your ADO org, project, and GitHub username
+
+# Refresh dashboard data
 # Open .github/prompts/refresh-dashboard.prompt.md in VS Code
 # and run it with GitHub Copilot — this fetches data from all 3
 # MCP sources and writes JSON files to data/
-
-# 5. Start the dashboard
-npm run dev
-
-# 6. Open http://localhost:3000
 ```
+
+Once you run the refresh agent, your personal data replaces the samples. Personal data files (`data/*.json`) are gitignored — only the samples are committed.
 
 ## Dashboard Sections
 
