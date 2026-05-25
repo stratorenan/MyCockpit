@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CalendarDots, Sparkle } from "@phosphor-icons/react"
+import { ArrowLeftRight, CircleCheckBig, PartyPopper } from "lucide-react"
 import { EmptyMeetings, EmptyWorkItems } from "@/components/widgets/empty-states"
 import { WorkItemDialog } from "@/components/work-item-dialog"
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -288,7 +289,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Confirmed Meetings */}
         {(() => {
-          const confirmedMeetings = todayMeetings.filter((m) => m.status === "accepted" || m.status === "none")
+          const confirmedMeetings = todayMeetings.filter((m) => m.status === "accepted")
           return (
         <Card className="border-border/70">
           <CardHeader className="flex flex-row items-start justify-between">
@@ -305,16 +306,17 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               <EmptyMeetings />
             ) : (
               <ul className="space-y-0">
-                {confirmedMeetings.slice(0, 6).map((meeting, idx, arr) => {
+                {confirmedMeetings.map((meeting, idx, arr) => {
                   const rec = getRecommendation(meeting.title)
                   const conflictReason = isInConflict(meeting.title)
+                  const isPast = new Date(meeting.endTime) < new Date()
                   return (
                   <li key={meeting.id}>
                     <a
                       href={meeting.joinLink ?? meeting.webUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted"
+                      className={`flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted ${isPast ? "opacity-50" : ""}`}
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60">
                         <CalendarDots className="size-5 text-muted-foreground" weight="duotone" />
@@ -583,60 +585,6 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
         </Card>
       </div>
 
-      {/* Priority List */}
-      <div className="mb-6">
-        {/* Priority List — resolved from ado.json */}
-        <Card className="border-border/70">
-          <CardHeader>
-            <CardTitle className="text-base">
-              Work Item Priorities
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {[
-              { label: "P0 — Must Do", items: p0, color: "var(--chart-5)" },
-              { label: "P1 — Should Do", items: p1, color: "var(--chart-3)" },
-              { label: "P2 — Nice to Do", items: p2, color: "var(--chart-1)" },
-            ].map((group) => (
-              <section key={group.label}>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: group.color }} />
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{group.label}</h3>
-                  <Badge variant="outline" className="ml-auto font-mono text-[10px]">{group.items.length}</Badge>
-                </div>
-                {group.items.length > 0 ? (
-                  <ul className="space-y-1">
-                    {group.items.map((ranking) => {
-                      const wi = resolveWorkItem(ranking.workItemId, workItems)
-                      return (
-                        <li key={ranking.workItemId}>
-                          <button
-                            onClick={() => wi && openWorkItem(wi)}
-                            className="flex w-full items-center justify-between rounded-md p-2 hover:bg-muted transition-colors text-left cursor-pointer"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-sm">{wi?.title ?? `Work Item #${ranking.workItemId}`}</p>
-                              <AgentReasonTooltip reason={ranking.reason}>
-                                <p className="text-xs text-muted-foreground"><AgentText>{ranking.reason}</AgentText></p>
-                              </AgentReasonTooltip>
-                            </div>
-                            <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
-                              {wi ? `${wi.type} · ${wi.state}` : `#${ranking.workItemId}`}
-                            </span>
-                          </button>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-muted-foreground pl-5">None</p>
-                )}
-              </section>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
-
       {/* Completed Today */}
       {(() => {
         const doneItems = (today.stateChanges ?? []).filter((sc) => sc.newState === "Done")
@@ -645,7 +593,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
         <Card className="mt-6 border-chart-2/30 bg-chart-2/5">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              🎉 Completed Today
+              <PartyPopper className="h-4 w-4 text-chart-2" /> Completed Today
               <Badge variant="secondary" className="font-mono text-[10px]">{doneItems.length}</Badge>
             </CardTitle>
             <CardDescription>Items that moved to Done since your last plan</CardDescription>
@@ -654,7 +602,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             <ul className="space-y-2">
               {doneItems.map((sc) => (
                   <li key={sc.workItemId} className="flex items-center gap-3 rounded-md p-2">
-                    <span className="text-lg">✅</span>
+                    <CircleCheckBig className="h-4 w-4 shrink-0 text-chart-2" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium line-through decoration-chart-2/50">{sc.title}</p>
                       <p className="font-mono text-[10px] text-muted-foreground">{sc.previousState} → {sc.newState}</p>
@@ -686,7 +634,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                         onClick={() => wi && openWorkItem(wi)}
                         className="flex w-full items-center gap-3 rounded-md p-2 hover:bg-muted transition-colors text-left cursor-pointer"
                       >
-                        <span className="text-lg">🔄</span>
+                        <ArrowLeftRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium">{sc.title}</p>
                           <p className="font-mono text-[10px] text-muted-foreground">

@@ -77,12 +77,18 @@ Use the ADO MCP tools:
 - **Preserve fullDescription**: Before overwriting `ado.json`, read the existing file. For any work item whose state has NOT changed, copy the `fullDescription` field from the previous file instead of re-fetching it. Only re-fetch `fullDescription` for new items or items whose state changed.
 - **Track state changes**: Compare the new work item states against the previous `ado.json`. Record any items that changed state (e.g., "In Progress → Done", "New → In Progress") — these go into `hello.json` as `stateChanges`.
 
-### 1c. GitHub PRs
+### 1c. GitHub PRs and Commits
 
-Use the GitHub MCP tools to check for PR review requests:
+Use the GitHub MCP tools to check for PR review requests and recent commits:
 - `search_pull_requests` with query `review-requested:@me is:open` to find PRs where your review is requested
 - Also check `search_pull_requests` with query `involves:@me is:open` for PRs you're involved in
 - Add any PRs found to `github.json` and surface review requests as email actions in `hello.json`
+
+**Commits**: Fetch your latest 5 commits across ALL repositories you contribute to:
+- Use `search_commits` with query `author:@me sort:author-date-desc` to find your most recent commits across all repos
+- For each commit, capture: `sha` (7-char abbreviated), `message` (first line), `repository` (owner/repo), `authoredAt`, and `webUrl`
+- Sort by `authoredAt` descending and keep the top 5
+- These populate the `commits[]` array in `github.json`
 
 ### 1d. Emails
 

@@ -1,4 +1,4 @@
-import { readWorkIQData, readAdoData, readGitHubData } from "@/lib/data"
+import { readWorkIQData, readAdoData, readGitHubData, readHelloData } from "@/lib/data"
 import { DashboardContent } from "@/components/dashboard-content"
 import type { Email } from "@/types/workiq"
 
@@ -12,10 +12,11 @@ function selectTodaysFocusEmails(emails: Email[]): Email[] {
 }
 
 export default async function Page() {
-  const [workiq, ado, github] = await Promise.all([
+  const [workiq, ado, github, hello] = await Promise.all([
     readWorkIQData(),
     readAdoData(),
     readGitHubData(),
+    readHelloData(),
   ])
 
   const latestFetchedAt = [
@@ -40,6 +41,7 @@ export default async function Page() {
       workiq={workiq}
       ado={ado}
       github={github}
+      hello={hello}
       focusEmails={todaysFocusEmails}
       commsEmails={commsEmails}
       fetchedAt={latestFetchedAt}

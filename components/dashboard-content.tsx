@@ -14,9 +14,11 @@ import { PipelineChart } from "@/components/widgets/pipeline-chart"
 import { PrReviewChart } from "@/components/widgets/pr-review-chart"
 import { WorkItemChart } from "@/components/widgets/work-item-chart"
 import { WorkItemsTable } from "@/components/widgets/work-items-table"
+import { WorkItemPriorities } from "@/components/widgets/work-item-priorities"
 import type { AdoData } from "@/types/ado"
 import type { DataResult } from "@/types/dashboard"
 import type { GitHubData } from "@/types/github"
+import type { HelloData } from "@/types/hello"
 import type { Email, WorkIQData } from "@/types/workiq"
 
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000
@@ -25,6 +27,7 @@ interface DashboardContentProps {
   workiq: DataResult<WorkIQData>
   ado: DataResult<AdoData>
   github: DataResult<GitHubData>
+  hello: DataResult<HelloData>
   focusEmails: Email[]
   commsEmails: Email[]
   fetchedAt: string | null
@@ -34,6 +37,7 @@ export function DashboardContent({
   workiq,
   ado,
   github,
+  hello,
   focusEmails,
   commsEmails,
   fetchedAt,
@@ -99,6 +103,7 @@ export function DashboardContent({
             fetchedAt={fetchedAt}
           />
           <WorkItemsTable ado={ado} />
+          <WorkItemPriorities ado={ado} hello={hello} />
         </div>
       </div>
     </div>

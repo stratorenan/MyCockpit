@@ -33,9 +33,9 @@ import {
 const navMain = [
   { title: "Dashboard", icon: House, href: "/" },
   { title: "Summary", icon: Sparkle, href: "/summary" },
-  { title: "Meetings", icon: CalendarDots, href: "#meetings" },
-  { title: "Work Items", icon: Kanban, href: "#workitems" },
-  { title: "GitHub", icon: GithubLogo, href: "#github" },
+  { title: "Meetings", icon: CalendarDots, href: "/meetings" },
+  { title: "Work Items", icon: Kanban, href: "/workitems" },
+  { title: "GitHub", icon: GithubLogo, href: "/github" },
 ]
 
 export function AppSidebar() {
