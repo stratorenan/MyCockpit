@@ -342,6 +342,7 @@ function PageHeader({ fetchedAt }: { fetchedAt: string | null }) {
     ? new Date(fetchedAt).toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
+        hour12: false,
         timeZone: "Europe/Dublin",
       })
     : null

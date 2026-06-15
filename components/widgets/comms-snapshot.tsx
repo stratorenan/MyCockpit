@@ -96,6 +96,7 @@ export function CommsSnapshot({ workiqResult, filteredEmails }: CommsSnapshotPro
                   {new Date(nextMeeting.startTime).toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",
+                    hour12: false,
                     timeZone: "Europe/Dublin",
                   })}
                   {nextMeeting.joinLink && (
@@ -139,6 +140,7 @@ export function CommsSnapshot({ workiqResult, filteredEmails }: CommsSnapshotPro
                       {new Date(e.receivedAt).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",
+                        hour12: false,
                         timeZone: "Europe/Dublin",
                       })}
                     </span>

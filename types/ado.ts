@@ -16,6 +16,7 @@ export interface WorkItem {
   dueDate: string | null
   assignedTo: string
   webUrl: string
+  parentId?: number | null
 }
 
 export interface AdoPullRequest {

@@ -46,7 +46,6 @@ export function WorkItemPriorities({ ado, hello }: WorkItemPrioritiesProps) {
 
   const today = hello.data.today
   const workItems = ado.data.workItems
-  const adoBaseUrl = hello.data.adoBaseUrl
 
   const p0 = today.priorityRanking.filter((i) => i.priority === "P0")
   const p1 = today.priorityRanking.filter((i) => i.priority === "P1")
@@ -114,7 +113,6 @@ export function WorkItemPriorities({ ado, hello }: WorkItemPrioritiesProps) {
         workItem={selectedWorkItem}
         open={!!selectedWorkItem}
         onOpenChange={(open) => { if (!open) setSelectedWorkItem(null) }}
-        adoBaseUrl={adoBaseUrl}
       />
     </>
   )

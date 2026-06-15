@@ -20,7 +20,8 @@
         "iterationPath": "Engineering\\2026-Q2\\Sprint 10",
         "dueDate": "2026-05-09",
         "assignedTo": "Renan Rios",
-        "webUrl": "https://dev.azure.com/IdentityDivision/Engineering/_workitems/edit/12345"
+        "webUrl": "https://dev.azure.com/IdentityDivision/Engineering/_workitems/edit/12345",
+        "parentId": null
       }
     ],
     "reviewPullRequests": [
@@ -73,6 +74,7 @@
 | dueDate | ISO 8601 date string | Yes (null) | Due date, null if not set |
 | assignedTo | string | No | Assigned user display name |
 | webUrl | URL string | No | ADO web link |
+| parentId | number | Yes (null) | ID of the parent work item from `System.LinkTypes.Hierarchy-Reverse`. Only set when the parent is also present in this `workItems[]` list; null otherwise. Used by the Work Items page to group child tasks under their PBI. |
 
 ### reviewPullRequests[]
 
