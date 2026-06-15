@@ -1,6 +1,6 @@
 # MyCockpit
 
-A personal productivity dashboard that aggregates your work context from **M365**, **Azure DevOps**, and **GitHub** into a single bento-grid view. Powered by GitHub Copilot skills — it plans your day, ranks your priorities, and detects meeting conflicts automatically.
+A personal work aggregator that pulls ADO, Outlook, and GitHub into one view — powered by Gen AI that analyzes your day and suggests what to focus on, with priorities ranked by deterministic scoring.
 
 **Runs locally. Your data stays on your machine.**
 

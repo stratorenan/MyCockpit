@@ -37,6 +37,7 @@ Sort meetings by `startTime` ascending. Sort emails by `receivedAt` descending.
 Use the ADO MCP tools to fetch (scoped to `ADO_ORGANIZATION` / `ADO_PROJECT`):
 
 - **Work Items**: Use `wit_my_work_items` to get active work items assigned to me. Include id, title, state, type, iterationPath, dueDate, assignedTo, and the ADO web URL.
+  - **Parent links**: After getting the work item IDs, call `wit_get_work_items_batch_by_ids` with `fields: ["System.Parent"]` to read each item's parent. For each item set `parentId` to `System.Parent` **only if** that parent ID is also present in this `workItems[]` list (so the UI can group children under their visible PBI). Otherwise set `parentId: null`. This powers the parent/child grouping on the Work Items page.
 - **Review PRs**: Use `repo_list_pull_requests_by_repo_or_project` with `i_am_reviewer: true` to get PRs awaiting my review. Include id, title, author, repositoryName, status, and web URL.
 - **My PRs**: Use `repo_list_pull_requests_by_repo_or_project` with `created_by_me: true` to get my active PRs. Include id, title, author, repositoryName, status, and web URL.
 - **Pipeline Runs**: Use `pipelines_get_builds` to get recent builds. Include id, pipelineName, status, duration, triggeredBy, and web URL. Limit to 5 most recent.
@@ -46,7 +47,7 @@ Write to `data/ado.json` matching this schema:
 {
   "fetchedAt": "<current ISO timestamp>",
   "data": {
-    "workItems": [{ "id", "title", "state", "type", "iterationPath", "dueDate", "assignedTo", "webUrl" }],
+    "workItems": [{ "id", "title", "state", "type", "iterationPath", "dueDate", "assignedTo", "webUrl", "parentId" }],
     "reviewPullRequests": [{ "id", "title", "author", "repositoryName", "status", "webUrl" }],
     "createdPullRequests": [{ "id", "title", "author", "repositoryName", "status", "webUrl" }],
     "pipelineRuns": [{ "id", "pipelineName", "status", "duration", "triggeredBy", "webUrl" }]
