@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
+import { motion, useReducedMotion } from "motion/react"
 import {
   Sidebar,
   SidebarContent,
@@ -40,6 +41,7 @@ const navMain = [
 
 export function AppSidebar() {
   const pathname = usePathname()
+  const reduce = useReducedMotion()
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
@@ -70,20 +72,36 @@ export function AppSidebar() {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.href}
-                    tooltip={item.title}
-                  >
-                    <Link href={item.href}>
-                      <item.icon className="size-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {navMain.map((item) => {
+                const isActive = pathname === item.href
+
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    {isActive ? (
+                      reduce ? (
+                        <span className="absolute left-0 top-1.5 bottom-1.5 z-10 w-[2px] rounded-full bg-primary" />
+                      ) : (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute left-0 top-1.5 bottom-1.5 z-10 w-[2px] rounded-full bg-primary"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        />
+                      )
+                    ) : null}
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      tooltip={item.title}
+                      className="transition-[transform,background-color,color] duration-200 hover:translate-x-0.5"
+                    >
+                      <Link href={item.href}>
+                        <item.icon className="size-4 transition-transform duration-200 group-hover/menu-item:scale-110" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -100,7 +118,7 @@ export function AppSidebar() {
                 <Popover>
                   <PopoverTrigger asChild>
                     <SidebarMenuButton tooltip="ADO: IdentityDivision">
-                      <div className="size-2 rounded-full bg-chart-2" />
+                      <div className="live-dot size-2 rounded-full bg-chart-2 text-chart-2" />
                       <span className="text-xs">IdentityDivision</span>
                     </SidebarMenuButton>
                   </PopoverTrigger>
@@ -121,7 +139,7 @@ export function AppSidebar() {
                 <Popover>
                   <PopoverTrigger asChild>
                     <SidebarMenuButton tooltip="Work IQ: M365">
-                      <div className="size-2 rounded-full bg-chart-1" />
+                      <div className="live-dot size-2 rounded-full bg-chart-1 text-chart-1" />
                       <span className="text-xs">Work IQ</span>
                     </SidebarMenuButton>
                   </PopoverTrigger>
@@ -142,7 +160,7 @@ export function AppSidebar() {
                 <Popover>
                   <PopoverTrigger asChild>
                     <SidebarMenuButton tooltip="GitHub">
-                      <div className="size-2 rounded-full bg-chart-4" />
+                      <div className="live-dot size-2 rounded-full bg-chart-4 text-chart-4" />
                       <span className="text-xs">GitHub</span>
                     </SidebarMenuButton>
                   </PopoverTrigger>

@@ -3,6 +3,7 @@
 import { PolarAngleAxis, RadialBar, RadialBarChart } from "recharts"
 
 import { Badge } from "@/components/ui/badge"
+import { AnimatedNumber } from "@/components/motion/animated-number"
 import {
   Card,
   CardContent,
@@ -20,6 +21,7 @@ import type { DataResult } from "@/types/dashboard"
 import type { WorkIQData } from "@/types/workiq"
 
 import { getEmailStats } from "./dashboard-utils"
+import { ChartGradientDefs, gradientFill } from "./chart-gradients"
 
 interface EmailGaugeProps {
   workiq: DataResult<WorkIQData>
@@ -48,7 +50,9 @@ export function EmailGauge({ workiq }: EmailGaugeProps) {
 
   const stats = getEmailStats(workiq.data.emails)
   const readPercent = stats.total > 0 ? Math.round((stats.read / stats.total) * 100) : 0
-  const chartData = [{ name: "read", value: readPercent, fill: "var(--chart-2)" }]
+  const chartData = [
+    { name: "read", value: readPercent, fill: gradientFill("eg", "var(--chart-2)") },
+  ]
 
   return (
     <Card className="border-border/70 bg-card/80">
@@ -76,13 +80,21 @@ export function EmailGauge({ workiq }: EmailGaugeProps) {
                 startAngle={90}
                 endAngle={-270}
               >
+                <ChartGradientDefs
+                  prefix="eg"
+                  colors={["var(--chart-2)"]}
+                  direction="vertical"
+                  endOpacity={0.55}
+                />
                 <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
                 <RadialBar dataKey="value" cornerRadius={10} background />
               </RadialBarChart>
             </ChartContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono text-4xl">{readPercent}%</span>
+              <span className="font-mono text-4xl">
+                <AnimatedNumber value={readPercent} suffix="%" />
+              </span>
               <span className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                 read
               </span>

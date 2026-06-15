@@ -22,6 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { WorkItemDialog } from "@/components/work-item-dialog"
+import { Reveal, RevealItem } from "@/components/motion/reveal"
 import { cn } from "@/lib/utils"
 import type { DataResult } from "@/types/dashboard"
 import type { AdoData, WorkItem } from "@/types/ado"
@@ -157,9 +158,9 @@ export function WorkItemsContent({ ado, fetchedAt }: WorkItemsContentProps) {
     <div className="min-h-screen bg-background p-4 lg:p-6">
       <PageHeader fetchedAt={fetchedAt} />
 
-      <div className="space-y-6">
+      <Reveal className="space-y-6">
         {/* State distribution summary */}
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <RevealItem className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {distribution.map((bucket) => (
             <Card key={bucket.bucket} className="border-border/70 bg-card/80">
               <CardContent className="pt-4 pb-4">
@@ -181,9 +182,10 @@ export function WorkItemsContent({ ado, fetchedAt }: WorkItemsContentProps) {
               </CardContent>
             </Card>
           ))}
-        </div>
+        </RevealItem>
 
         {/* Work items table */}
+        <RevealItem>
         <Card className="border-border/70 bg-card/80">
           <CardHeader>
             <CardDescription className="text-[11px] uppercase tracking-[0.24em]">
@@ -253,7 +255,8 @@ export function WorkItemsContent({ ado, fetchedAt }: WorkItemsContentProps) {
             )}
           </CardContent>
         </Card>
-      </div>
+        </RevealItem>
+      </Reveal>
 
       <WorkItemDialog
         workItem={selectedItem}

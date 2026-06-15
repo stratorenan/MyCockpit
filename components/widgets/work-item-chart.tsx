@@ -3,6 +3,8 @@
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts"
 
 import { Badge } from "@/components/ui/badge"
+import { AnimatedNumber } from "@/components/motion/animated-number"
+import { ChartGradientDefs, gradientFill } from "./chart-gradients"
 import {
   Card,
   CardContent,
@@ -49,6 +51,10 @@ export function WorkItemChart({ ado }: WorkItemChartProps) {
   }
 
   const distribution = getWorkItemDistribution(ado.data.workItems)
+  const barData = distribution.map((item) => ({
+    ...item,
+    fill: gradientFill("wi", item.fill),
+  }))
   const total = ado.data.workItems.length
   const activeCount = distribution.find((d) => d.bucket === "active")?.count ?? 0
   const resolvedCount = distribution.find((d) => d.bucket === "resolved")?.count ?? 0
@@ -62,7 +68,9 @@ export function WorkItemChart({ ado }: WorkItemChartProps) {
             <CardDescription className="text-[11px] uppercase tracking-[0.24em]">
               Work item distribution
             </CardDescription>
-            <CardTitle className="mt-1 font-mono text-3xl">{total}</CardTitle>
+            <CardTitle className="mt-1 font-mono text-3xl">
+              <AnimatedNumber value={total} />
+            </CardTitle>
             <p className="mt-1 text-xs text-muted-foreground">
               items across {distribution.filter((d) => d.count > 0).length} states
             </p>
@@ -76,10 +84,15 @@ export function WorkItemChart({ ado }: WorkItemChartProps) {
         <ChartContainer config={chartConfig} className="aspect-auto h-[240px] w-full">
           <BarChart
             accessibilityLayer
-            data={distribution}
+            data={barData}
             layout="vertical"
             margin={{ right: 32 }}
           >
+            <ChartGradientDefs
+              prefix="wi"
+              colors={distribution.map((item) => item.fill)}
+              direction="horizontal"
+            />
             <CartesianGrid horizontal={false} />
             <YAxis
               dataKey="label"

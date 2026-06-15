@@ -13,8 +13,19 @@ export function ThemeToggle() {
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
+      className="group/theme transition-transform active:scale-90"
     >
-      {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      {resolvedTheme === "dark" ? (
+        <Sun
+          size={18}
+          className="transition-transform duration-500 ease-out group-hover/theme:rotate-90"
+        />
+      ) : (
+        <Moon
+          size={18}
+          className="transition-transform duration-500 ease-out group-hover/theme:-rotate-12"
+        />
+      )}
     </Button>
   )
 }

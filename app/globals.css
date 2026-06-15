@@ -62,8 +62,8 @@
     --accent: oklch(0.97 0.001 106.424);
     --accent-foreground: oklch(0.216 0.006 56.043);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.923 0.003 48.717);
-    --input: oklch(0.923 0.003 48.717);
+    --border: oklch(0.901 0.006 75);
+    --input: oklch(0.916 0.005 70);
     --ring: oklch(0.709 0.01 56.259);
     --chart-1: oklch(0.905 0.182 98.111);
     --chart-2: oklch(0.795 0.184 86.047);
@@ -79,7 +79,7 @@
     --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
     --sidebar-border: oklch(0.923 0.003 48.717);
     --sidebar-ring: oklch(0.709 0.01 56.259);
-    --background: oklch(1 0 0);
+    --background: oklch(0.976 0.006 78);
     --foreground: oklch(0.147 0.004 49.25);
 }
 
@@ -127,4 +127,402 @@
   html {
     @apply font-sans;
     }
+
+  /* Smooth, premium theme + state transitions on high-visibility surfaces */
+  [data-slot="card"],
+  [data-slot="badge"],
+  [data-slot="button"],
+  [data-sidebar="menu-button"],
+  [data-slot="table-row"] {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Awwwards-grade polish: keyframes, utilities, micro-interactions    *
+ * ------------------------------------------------------------------ */
+
+@keyframes mc-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mc-scan {
+  0% {
+    transform: translateY(-8vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(108vh);
+    opacity: 0;
+  }
+}
+
+@keyframes mc-ping-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.65;
+  }
+  80%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes mc-aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mc-float-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mc-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Cursor-following spotlight overlay rendered inside Card */
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklch, var(--primary) 16%, transparent),
+    transparent 62%
+  );
+}
+/* Lift real card content above the spotlight glow (decorative aria-hidden layers stay out of flow) */
+[data-slot="card"] > :not(.card-spotlight):not(.card-edge):not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
+}
+.group\/card:hover .card-spotlight {
+  opacity: 1;
+}
+
+/* Interactive card: buttery hover lift with an amber-tinted shadow */
+[data-slot="card"][data-interactive="true"] {
+  will-change: transform;
+}
+[data-slot="card"][data-interactive="true"]:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--primary) 30%, var(--border));
+  box-shadow:
+    0 18px 42px -24px color-mix(in oklch, var(--primary) 50%, transparent),
+    0 8px 20px -18px rgb(0 0 0 / 0.55);
+}
+
+/* A hairline top accent that sweeps in on card hover */
+.card-edge {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--primary) 70%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group\/card:hover .card-edge {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Shimmer sweep for premium skeletons / loading surfaces */
+.mc-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.mc-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--foreground) 9%, transparent),
+    transparent
+  );
+  animation: mc-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Full-viewport refresh scan line */
+.scan-line {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 28vh;
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklch, var(--primary) 12%, transparent) 70%,
+    color-mix(in oklch, var(--primary) 55%, transparent)
+  );
+  mask-image: linear-gradient(to bottom, transparent, #000 75%, #000);
+  animation: mc-scan 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.scan-line::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: color-mix(in oklch, var(--primary) 85%, transparent);
+  box-shadow: 0 0 12px 1px color-mix(in oklch, var(--primary) 60%, transparent);
+}
+
+/* Live status dot with pulsing ping ring */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: mc-ping-ring 2.6s ease-out infinite;
+}
+
+/* Subtle drifting aurora backdrop behind dashboard content */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 9999px;
+  filter: blur(40px);
+  will-change: transform;
+  animation: mc-aurora-drift 18s ease-in-out infinite;
+}
+.aurora::before {
+  top: -22%;
+  right: -10%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--primary) 9%, transparent),
+    transparent 65%
+  );
+}
+.aurora::after {
+  bottom: -28%;
+  left: -12%;
+  animation-delay: -9s;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--chart-3) 8%, transparent),
+    transparent 65%
+  );
+}
+
+/* Premium scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent)
+    transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--primary) 55%, transparent);
+  background-clip: content-box;
+}
+
+/* Amber text selection */
+::selection {
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-spotlight,
+  .card-edge,
+  .aurora,
+  .scan-line {
+    display: none !important;
+  }
+  [data-slot="card"][data-interactive="true"]:hover {
+    transform: none;
+  }
+}
+
+/* Activity timeline: node glow + rail tint on row hover */
+.activity-node {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.activity-row:hover .activity-node {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px -3px var(--tone, var(--primary));
+}
+.activity-rail {
+  transition: background 0.3s ease;
+}
+.activity-row:hover .activity-rail {
+  background: color-mix(in oklch, var(--tone, var(--primary)) 45%, var(--border));
+}
+
+/* ------------------------------------------------------------------ *
+ *  Design depth: elevated card surfaces + blueprint backdrop          *
+ * ------------------------------------------------------------------ */
+
+/* Cards lift off the page with a soft shadow, hairline border, and a
+   gentle top sheen — the difference between "flat box" and "premium". */
+[data-slot="card"] {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--foreground) 3%, transparent),
+    transparent 42%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 14px 32px -22px color-mix(in oklch, var(--foreground) 45%, transparent);
+}
+.dark [data-slot="card"] {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklch, #fff 5%, transparent),
+    transparent 45%
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, #fff 8%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 20px 44px -24px rgb(0 0 0 / 0.65);
+}
+
+/* Faint engineering-grid backdrop with a warm corner wash. Sits beneath
+   content, fades toward the bottom so it never competes with data. */
+.dashboard-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      130% 90% at 100% 0%,
+      color-mix(in oklch, var(--primary) 8%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
+  -webkit-mask-image: radial-gradient(125% 100% at 50% 0%, #000, transparent 78%);
+  mask-image: radial-gradient(125% 100% at 50% 0%, #000, transparent 78%);
+}
+.dark .dashboard-grid {
+  background-image:
+    radial-gradient(
+      130% 90% at 100% 0%,
+      color-mix(in oklch, var(--primary) 12%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, #fff 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, #fff 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    44px 44px,
+    44px 44px;
 }

@@ -28,6 +28,7 @@ import {
   PIPELINE_STATUS_COLORS,
   type PipelineStatusBucket,
 } from "./dashboard-utils"
+import { ChartGradientDefs, gradientFill } from "./chart-gradients"
 
 interface PipelineChartProps {
   ado: DataResult<AdoData>
@@ -168,6 +169,11 @@ export function PipelineChart({ ado, github }: PipelineChartProps) {
               margin={{ left: 12, right: 12 }}
             >
               <CartesianGrid vertical={false} />
+              <ChartGradientDefs
+                prefix="pl"
+                colors={runData.map((entry) => entry.fill)}
+                direction="vertical"
+              />
               <XAxis
                 dataKey="name"
                 tickLine={false}
@@ -195,7 +201,7 @@ export function PipelineChart({ ado, github }: PipelineChartProps) {
                   fontSize={9}
                 />
                 {runData.map((entry) => (
-                  <Cell key={entry.key} fill={entry.fill} />
+                  <Cell key={entry.key} fill={gradientFill("pl", entry.fill)} />
                 ))}
               </Bar>
             </BarChart>

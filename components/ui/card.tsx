@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -5,18 +7,63 @@ import { cn } from "@/lib/utils"
 function Card({
   className,
   size = "default",
+  interactive = true,
+  onPointerMove,
+  children,
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+  /** Enables the cursor-following spotlight + hover lift. */
+  interactive?: boolean
+}) {
+  const frame = React.useRef<number | null>(null)
+
+  const handlePointerMove = React.useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      onPointerMove?.(event)
+      if (!interactive) return
+
+      const el = event.currentTarget
+      const rect = el.getBoundingClientRect()
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+
+      if (frame.current != null) cancelAnimationFrame(frame.current)
+      frame.current = requestAnimationFrame(() => {
+        el.style.setProperty("--spot-x", `${x}px`)
+        el.style.setProperty("--spot-y", `${y}px`)
+      })
+    },
+    [interactive, onPointerMove]
+  )
+
+  React.useEffect(
+    () => () => {
+      if (frame.current != null) cancelAnimationFrame(frame.current)
+    },
+    []
+  )
+
   return (
     <div
       data-slot="card"
       data-size={size}
+      data-interactive={interactive ? "true" : undefined}
+      onPointerMove={handlePointerMove}
       className={cn(
-        "group/card flex flex-col gap-6 overflow-hidden rounded-xl bg-card py-6 text-sm text-card-foreground shadow-xs ring-1 ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card relative flex flex-col gap-6 overflow-hidden rounded-xl bg-card py-6 text-sm text-card-foreground shadow-xs ring-1 ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         className
       )}
       {...props}
-    />
+    >
+      {interactive ? (
+        <>
+          <span aria-hidden className="card-spotlight" />
+          <span aria-hidden className="card-edge" />
+        </>
+      ) : null}
+      {children}
+    </div>
   )
 }
 
