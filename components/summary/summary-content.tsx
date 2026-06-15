@@ -309,14 +309,13 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                 {confirmedMeetings.map((meeting, idx, arr) => {
                   const rec = getRecommendation(meeting.title)
                   const conflictReason = isInConflict(meeting.title)
-                  const isPast = new Date(meeting.endTime) < new Date()
                   return (
                   <li key={meeting.id}>
                     <a
                       href={meeting.joinLink ?? meeting.webUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted ${isPast ? "opacity-50" : ""}`}
+                      className="flex items-center gap-4 rounded-md px-2 py-3 transition-colors hover:bg-muted"
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-background/60">
                         <CalendarDots className="size-5 text-muted-foreground" weight="duotone" />

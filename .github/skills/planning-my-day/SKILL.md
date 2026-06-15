@@ -58,15 +58,25 @@ Each meeting in `workiq.json` MUST include a `status` field: `"accepted"`, `"ten
 | Declined | `"declined"` |
 | Not responded, Not specified, Not yet RSVP'd, none, (empty) | `"none"` |
 
-All times MUST be stored as **UTC with `Z` suffix** in `workiq.json`. The UI automatically converts to Europe/Dublin for display.
+All times MUST be stored as **UTC with a `Z` suffix** in `workiq.json` (e.g. `"2026-06-15T16:35:00Z"`). The UI already formats every meeting with `timeZone: "Europe/Dublin"`, so it adds the Dublin offset for you (+1h in summer/IST, +0h in winter/GMT).
 
-**Why UTC?** Work IQ returns UTC times. Storing them as-is with `Z` eliminates timezone conversion errors. The UI formatters already have `timeZone: "Europe/Dublin"` set, so `14:35:00Z` automatically displays as `15:35` in Dublin (IST, UTC+1 in summer).
+**The one rule: take the clock digits Work IQ reports and append `Z`. Never add, subtract, or convert.**
 
-**Rules:**
-- Store meeting times exactly as Work IQ returns them, with `Z` suffix: `"2026-05-13T14:35:00Z"`
-- Do NOT add timezone offsets like `+01:00` — this has caused repeated bugs where times display 1 hour behind
-- The UI handles the Dublin conversion — you don't need to convert anything
-- **Verify:** After writing `workiq.json`, spot-check one meeting: the stored UTC hour + 1 (summer) or + 0 (winter) should match the Outlook time
+Work IQ reports a meeting's clock digits already aligned to UTC. So if Work IQ says a meeting is at **4:35 PM**, store it as `16:35:00Z`. The UI then displays it as **17:35 (5:35 PM)** in Dublin — which is what the user sees in Outlook.
+
+**Worked example (summer / IST):**
+
+| Work IQ says | Store in `workiq.json` | UI shows (Dublin) | Outlook shows |
+|---|---|---|---|
+| 4:35 PM | `16:35:00Z` | 17:35 | 5:35 PM ✓ |
+| 1:00 PM | `13:00:00Z` | 14:00 | 2:00 PM ✓ |
+
+**Do NOT (each of these causes the recurring "1 hour behind" bug):**
+- Do NOT treat Work IQ's time as Dublin-local and subtract an hour to "get UTC." The digits are already the UTC digits — appending `Z` is the whole job.
+- Do NOT trust or copy any `+01:00` (or other) offset Work IQ returns when you ask it for ISO 8601. Work IQ's offsets are unreliable and have repeatedly produced times an hour off. Keep the clock digits, drop the offset, use `Z`.
+- Do NOT run an "empirical timezone test" and reason your way into a conversion. There is no conversion — just append `Z`.
+
+**Verify (mandatory):** After writing `workiq.json`, pick one meeting and compare what the user sees in Outlook to what you stored. In summer, the Dublin time shown must equal the stored UTC hour **+ 1** (winter: + 0). If the dashboard shows a time **1 hour behind** Outlook, you subtracted an hour — remove the subtraction and store Work IQ's raw clock digits with `Z`.
 
 ### 1b. ADO Work Items
 
@@ -345,7 +355,7 @@ No meetings today! 🎉
 
 ## Important Rules
 
-- **Store all meeting times as UTC with `Z` suffix** — Do NOT use `+01:00`. Work IQ returns UTC, the UI converts to Dublin. Example: `"2026-05-13T14:35:00Z"` displays as `15:35` in Dublin (summer). This eliminates the recurring 1-hour-off bug.
+- **Store all meeting times as UTC with a `Z` suffix** — take the clock digits Work IQ reports and append `Z`; never add, subtract, or convert. Ignore any `+01:00` offset Work IQ returns (it's unreliable). Example: Work IQ "4:35 PM" → store `"2026-06-15T16:35:00Z"` → UI shows `17:35` in Dublin (summer) = what Outlook shows. If the dashboard is 1 hour behind Outlook, you subtracted an hour — don't.
 - Do NOT ask for confirmation between steps — gather all data and produce the full plan in one go
 - Be opinionated about priorities — tell me what to focus on and why, don't just list things
 - If it's a weekend, plan for Monday

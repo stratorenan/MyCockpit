@@ -1,6 +1,6 @@
 "use client"
 
-import type { ComponentType } from "react"
+import type { ComponentType, CSSProperties } from "react"
 
 import {
   EnvelopeSimple,
@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react"
 
 import { Badge } from "@/components/ui/badge"
+import { Reveal, RevealItem } from "@/components/motion/reveal"
 import {
   Card,
   CardContent,
@@ -162,17 +163,22 @@ export function ActivityFeed({
             <EmptyActivity />
           </div>
         ) : (
-          <ul className="space-y-4">
+          <Reveal as="ul" className="space-y-4" amount={0.05}>
             {items.map((item, index) => {
               const Icon = item.icon
 
               return (
-                <li key={item.id} className="relative pl-10">
+                <RevealItem
+                  as="li"
+                  key={item.id}
+                  className="activity-row relative pl-10"
+                  style={{ "--tone": item.tone } as CSSProperties}
+                >
                   {index < items.length - 1 ? (
-                    <span className="absolute left-[15px] top-8 h-[calc(100%+0.75rem)] w-px bg-border/70" />
+                    <span className="activity-rail absolute left-[15px] top-8 h-[calc(100%+0.75rem)] w-px bg-border/70" />
                   ) : null}
                   <span
-                    className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-none border bg-background"
+                    className="activity-node absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-none border bg-background"
                     style={{ borderColor: item.tone, color: item.tone }}
                   >
                     <Icon size={16} />
@@ -194,10 +200,10 @@ export function ActivityFeed({
                       {item.snapshot ? `Snapshot · ${formatDateTime(item.timestamp)}` : `${formatRelativeTime(item.timestamp)} · ${formatDateTime(item.timestamp)}`}
                     </p>
                   </a>
-                </li>
+                </RevealItem>
               )
             })}
-          </ul>
+          </Reveal>
         )}
       </CardContent>
     </Card>

@@ -3,6 +3,7 @@
 import { Pie, PieChart, Cell } from "recharts"
 
 import { Badge } from "@/components/ui/badge"
+import { AnimatedNumber } from "@/components/motion/animated-number"
 import {
   Card,
   CardContent,
@@ -21,6 +22,7 @@ import type { DataResult } from "@/types/dashboard"
 import type { GitHubData } from "@/types/github"
 
 import { getReviewDistribution } from "./dashboard-utils"
+import { ChartGradientDefs, gradientFill } from "./chart-gradients"
 import { EmptyPullRequests } from "./empty-states"
 
 interface PrReviewChartProps {
@@ -73,6 +75,12 @@ export function PrReviewChart({ ado, github }: PrReviewChartProps) {
           <>
             <ChartContainer config={chartConfig} className="mx-auto h-[240px] w-full max-w-[260px] aspect-auto">
               <PieChart>
+                <ChartGradientDefs
+                  prefix="pr"
+                  colors={distribution.map((item) => item.fill)}
+                  direction="vertical"
+                  endOpacity={0.62}
+                />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent nameKey="state" />} />
                 <Pie
                   data={distribution}
@@ -83,13 +91,15 @@ export function PrReviewChart({ ado, github }: PrReviewChartProps) {
                   paddingAngle={4}
                 >
                   {distribution.map((item) => (
-                    <Cell key={item.state} fill={item.fill} />
+                    <Cell key={item.state} fill={gradientFill("pr", item.fill)} />
                   ))}
                 </Pie>
               </PieChart>
             </ChartContainer>
             <div className="-mt-[148px] mb-[92px] flex flex-col items-center justify-center">
-              <span className="font-mono text-4xl">{total}</span>
+              <span className="font-mono text-4xl">
+                <AnimatedNumber value={total} />
+              </span>
               <span className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
                 active PRs
               </span>
