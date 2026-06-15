@@ -6,9 +6,11 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { CalendarDots, Sparkle } from "@phosphor-icons/react"
+import { Brain, CalendarDots, EnvelopeSimple, ListChecks, Sparkle } from "@phosphor-icons/react"
 import { ArrowLeftRight, CircleCheckBig, PartyPopper } from "lucide-react"
 import { EmptyMeetings, EmptyWorkItems } from "@/components/widgets/empty-states"
+import { AnimatedNumber } from "@/components/motion/animated-number"
+import { Reveal, RevealItem } from "@/components/motion/reveal"
 import { WorkItemDialog } from "@/components/work-item-dialog"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import {
@@ -119,6 +121,59 @@ function AgentText({ children, className }: { children: React.ReactNode; classNa
   )
 }
 
+/** Renders agent-written copy, bolding any **markdown** emphasis (usually key numbers). */
+function AgentAnalysisText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-foreground">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  )
+}
+
+/** A compact at-a-glance metric for the summary hero, with an animated count-up. */
+function StatPill({
+  icon: Icon,
+  label,
+  value,
+  decimals = 0,
+  suffix = "",
+  tone = "default",
+}: {
+  icon: React.ComponentType<{ size?: number; className?: string; weight?: "duotone" | "fill" }>
+  label: string
+  value: number
+  decimals?: number
+  suffix?: string
+  tone?: "default" | "alert"
+}) {
+  return (
+    <div className="flex items-center gap-2.5 rounded-lg border border-border/60 bg-card/70 px-3 py-1.5 transition-colors hover:border-border">
+      <Icon
+        size={15}
+        weight="duotone"
+        className={tone === "alert" ? "text-destructive" : "text-muted-foreground"}
+      />
+      <span
+        className={`font-mono text-sm font-semibold leading-none tabular-nums ${tone === "alert" ? "text-destructive" : ""}`}
+      >
+        <AnimatedNumber value={value} decimals={decimals} suffix={suffix} />
+      </span>
+      <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        {label}
+      </span>
+    </div>
+  )
+}
+
 function FocusReasonCard({ reason }: { reason: string }) {
   const [open, setOpen] = React.useState(false)
 
@@ -154,7 +209,10 @@ function FocusReasonCard({ reason }: { reason: string }) {
 export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   if (hello.status === "error") {
     return (
-      <div className="min-h-screen bg-background p-4 lg:p-6">
+      <div className="relative min-h-screen overflow-hidden bg-background p-4 lg:p-6">
+        <div aria-hidden className="aurora" />
+        <div aria-hidden className="dashboard-grid" />
+        <div className="relative z-10">
         <header className="mb-8">
           <div className="flex items-center gap-3">
             <SidebarTrigger />
@@ -171,6 +229,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             </p>
           </CardContent>
         </Card>
+        </div>
       </div>
     )
   }
@@ -251,8 +310,12 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
   const p2 = today.priorityRanking.filter((i) => i.priority === "P2")
 
   return (
-    <div className="min-h-screen bg-background p-4 lg:p-6">
-      <header className="mb-8">
+    <div className="relative min-h-screen overflow-hidden bg-background p-4 lg:p-6">
+      <div aria-hidden className="aurora" />
+      <div aria-hidden className="dashboard-grid" />
+      <div className="relative z-10">
+        <Reveal>
+      <RevealItem as="header" className="mb-8">
         <div className="flex items-center gap-3 mb-4">
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-6" />
@@ -264,29 +327,51 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
           </div>
         </div>
         <Separator />
-      </header>
+      </RevealItem>
 
-      {/* Greeting */}
-      <section className="mb-8">
-        <div className="rounded-lg border bg-card/60 px-5 py-4">
-          <div className="flex items-center gap-3">
+      {/* Greeting hero */}
+      <RevealItem as="section" className="mb-8">
+        <div className="relative overflow-hidden rounded-xl border bg-card/60 px-5 py-5">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-chart-1/10 blur-3xl"
+          />
+          <div className="relative flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-chart-1/10">
               <Sparkle size={20} weight="fill" className="text-chart-1" />
             </div>
-            <div className="min-w-0">
-              <p className="text-base font-medium">
-                {today.salutation}
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {today.greeting}
-              </p>
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-semibold tracking-tight">{today.salutation}</p>
+              <p className="text-sm text-muted-foreground">{today.greeting}</p>
+              {today.agentAnalysis ? (
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  <AgentAnalysisText text={today.agentAnalysis} />
+                </p>
+              ) : null}
             </div>
           </div>
+          <div className="relative mt-4 flex flex-wrap gap-2">
+            <StatPill icon={CalendarDots} label="Meetings today" value={todayMeetings.length} />
+            <StatPill
+              icon={Brain}
+              label="Deep work"
+              value={+(totalDeepWork / 60).toFixed(1)}
+              decimals={1}
+              suffix="h"
+            />
+            <StatPill
+              icon={ListChecks}
+              label="Must-do"
+              value={p0.length}
+              tone={p0.length > 0 ? "alert" : "default"}
+            />
+            <StatPill icon={EnvelopeSimple} label="Email actions" value={today.emailActions.length} />
+          </div>
         </div>
-      </section>
+      </RevealItem>
 
       {/* Charts Row */}
-      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <RevealItem className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Confirmed Meetings */}
         {(() => {
           const confirmedMeetings = todayMeetings.filter((m) => m.status === "accepted")
@@ -415,7 +500,7 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
           </CardContent>
           <CardFooter className="flex-col gap-2 text-sm">
             <div className="flex items-center gap-2 leading-none font-medium">
-              {+(totalDeepWork / 60).toFixed(1)}h deep work · {+(totalMeetings / 60).toFixed(1)}h meetings
+              <AnimatedNumber value={+(totalDeepWork / 60).toFixed(1)} decimals={1} suffix="h" /> deep work · <AnimatedNumber value={+(totalMeetings / 60).toFixed(1)} decimals={1} suffix="h" /> meetings
             </div>
             <div className="leading-none text-muted-foreground">
               <AgentText>{today.flowRecommendationReason ?? "Suggested by agent analysis"}</AgentText>
@@ -480,10 +565,10 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             })()}
           </CardContent>
         </Card>
-      </div>
+      </RevealItem>
 
       {/* Suggested Flow + Focus Task Row */}
-      <div className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-[1fr_0.6fr]">
+      <RevealItem className="mb-6 grid grid-cols-1 gap-4 xl:grid-cols-[1fr_0.6fr]">
         {/* Suggested Flow Timeline */}
         <Card className="border-border/70">
           <CardHeader>
@@ -582,14 +667,14 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </RevealItem>
 
       {/* Completed Today */}
       {(() => {
         const doneItems = (today.stateChanges ?? []).filter((sc) => sc.newState === "Done")
         if (doneItems.length === 0) return null
         return (
-        <Card className="mt-6 border-chart-2/30 bg-chart-2/5">
+        <RevealItem><Card className="mt-6 border-chart-2/30 bg-chart-2/5">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <PartyPopper className="h-4 w-4 text-chart-2" /> Completed Today
@@ -611,12 +696,13 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
             </ul>
           </CardContent>
         </Card>
+        </RevealItem>
         )
       })()}
 
       {/* State Changes (non-Done) */}
       {(today.stateChanges ?? []).filter((sc) => sc.newState !== "Done").length > 0 && (
-        <Card className="mt-4 border-border/70">
+        <RevealItem><Card className="mt-4 border-border/70">
           <CardHeader>
             <CardTitle className="text-base">State Changes</CardTitle>
             <CardDescription>Work items that changed state since last run</CardDescription>
@@ -646,12 +732,12 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
                 })}
             </ul>
           </CardContent>
-        </Card>
+        </Card></RevealItem>
       )}
 
       {/* Email Actions */}
       {today.emailActions.length > 0 && (
-        <Card className="mt-6 border-border/70">
+        <RevealItem><Card className="mt-6 border-border/70">
           <CardHeader>
             <CardTitle className="text-base">Email Action Items</CardTitle>
           </CardHeader>
@@ -671,14 +757,16 @@ export function SummaryContent({ hello, ado, workiq }: SummaryContentProps) {
               ))}
             </div>
           </CardContent>
-        </Card>
+        </Card></RevealItem>
       )}
+        </Reveal>
 
-      <WorkItemDialog
-        workItem={selectedWorkItem}
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-      />
+        <WorkItemDialog
+          workItem={selectedWorkItem}
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+        />
+      </div>
     </div>
   )
 }
