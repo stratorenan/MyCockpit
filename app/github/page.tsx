@@ -82,5 +82,3 @@ export default async function GitHubPage() {
     />
   )
 }
-
-export const dynamic = "force-dynamic"

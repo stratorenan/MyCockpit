@@ -7,5 +7,3 @@ export default async function MeetingsPage() {
 
   return <MeetingsContent workiq={workiq} fetchedAt={fetchedAt} />
 }
-
-export const dynamic = "force-dynamic"

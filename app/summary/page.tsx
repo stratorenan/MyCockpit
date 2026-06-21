@@ -9,5 +9,3 @@ export default async function SummaryPage() {
   ])
   return <SummaryContent hello={hello} ado={ado} workiq={workiq} />
 }
-
-export const dynamic = "force-dynamic"

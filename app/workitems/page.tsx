@@ -7,5 +7,3 @@ export default async function WorkItemsPage() {
 
   return <WorkItemsContent ado={ado} fetchedAt={fetchedAt} />
 }
-
-export const dynamic = "force-dynamic"
